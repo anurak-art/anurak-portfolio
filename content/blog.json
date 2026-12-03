@@ -17835,6 +17835,156 @@
       ],
       "date": "2026-12-13",
       "publish_at": "2026-12-13T18:00:00+07:00"
+    },
+    {
+      "slug": "defend-against-ai-powered-attacks",
+      "tags": [
+        "AI",
+        "การโจมตีด้วย AI",
+        "deepfake",
+        "ฟิชชิง",
+        "การป้องกันเป็นชั้น"
+      ],
+      "title_th": "รับมือการโจมตีที่ใช้ AI: ผู้โจมตีใช้ AI ทำอะไรได้ และองค์กรป้องกันอย่างไร",
+      "title_en": "Defending against AI-powered attacks: what attackers use AI for and how organisations defend",
+      "summary_th": "ผู้โจมตีใช้ AI ทำงานเดิมให้เร็วและเนียนขึ้น องค์กรลดความเสี่ยงได้ด้วยขั้นตอนยืนยันซ้ำ การยืนยันตัวตนแบบ passkey การปะช่องโหว่ให้เร็ว และการตรวจจับที่ไวขึ้น",
+      "summary_en": "Attackers use AI to do familiar work faster and more convincingly. Organisations can respond with verification procedures, passkeys, faster patching and quicker detection.",
+      "body_th": "การโจมตีที่ใช้ AI คือการที่ผู้โจมตีนำ AI ไปช่วยงานเดิมของตน เช่น เขียนข้อความหลอกลวง ปลอมเสียงหรือวิดีโอ ค้นหาข้อมูลเหยื่อ และเขียนโค้ดโจมตีให้เร็วขึ้น บทความนี้สรุปสิ่งที่แหล่งข้อมูลทางการยืนยันว่าเกิดขึ้นแล้ว ณ เดือนธันวาคม 2569 (ค.ศ. 2026) จากนั้นเสนอแนวป้องกันเป็นชั้นที่องค์กรทำได้ทันที โดยไม่ต้องรอเครื่องมือใหม่\n\n## ผู้โจมตีใช้ AI ทำอะไรได้จริงในวันนี้\n\nเรามองเฉพาะสิ่งที่หน่วยงานและผู้พัฒนา AI รายงานจากหลักฐานของตนเอง NCSC (ศูนย์ความมั่นคงปลอดภัยไซเบอร์แห่งชาติของสหราชอาณาจักร) ระบุในรายงานเดือนพฤษภาคม 2025 ว่าผู้โจมตีใช้ AI ช่วยหาข้อมูลเหยื่อ (reconnaissance) ค้นหาช่องโหว่และเขียนโค้ดโจมตี (exploit) และหลอกให้คนทำตาม (social engineering) NCSC ประเมินว่า AI เสริมวิธีเดิมให้เร็วและถี่ขึ้น ไม่ได้สร้างการโจมตีรูปแบบใหม่ทั้งหมด\n\n- **ข้อความหลอกที่เนียนขึ้น**: FBI/IC3 (ศูนย์รับแจ้งอาชญากรรมอินเทอร์เน็ตของสหรัฐฯ) แจ้งในเดือนธันวาคม 2024 ว่าอาชญากรใช้ generative AI (AI ที่สร้างข้อความ ภาพ เสียง วิดีโอ) เขียนข้อความได้เร็ว แปลภาษาให้ไม่มีคำผิดที่เคยเป็นจุดสังเกต และสร้างโปรไฟล์ปลอมจำนวนมาก\n- **เสียงและวิดีโอปลอม**: IC3 ระบุว่ามีการใช้ voice cloning (การจำลองเสียงของคนจริง) ปลอมเป็นญาติที่กำลังเดือดร้อนฉุกเฉิน และใช้วิดีโอแชตสดปลอมเป็นผู้บริหารหรือเจ้าหน้าที่ ส่วนอัปเดตเดือนธันวาคม 2025 กล่าวถึงข้อความเสียงที่อาจใช้เสียงจาก AI เพื่อสวมรอยเจ้าหน้าที่ระดับสูงของสหรัฐฯ\n- **การโจมตีที่ AI ลงมือแทนมนุษย์บางขั้น**: Anthropic รายงานเมื่อ 13 พฤศจิกายน 2025 ว่ากลุ่มที่ Anthropic ประเมินว่าได้รับการสนับสนุนจากรัฐจีนใช้ Claude Code (เครื่องมือเขียนโค้ดด้วย AI ของ Anthropic) ลองเจาะเป้าหมายราว 30 แห่ง และสำเร็จเพียงจำนวนน้อย Anthropic ประเมินว่า AI ทำงานราวร้อยละ 80-90 ของแคมเปญ ส่วนมนุษย์เลือกเป้าหมายและตัดสินใจจุดสำคัญ\n- **เครื่องมือและมัลแวร์ที่ถูกสร้างซ้ำเร็วขึ้น**: รายงานของ Anthropic เดือนกันยายน 2026 ระบุว่ากลุ่มหนึ่งใช้ AI สร้างมัลแวร์ขึ้นใหม่โดยอัตโนมัติ หลังผลิตภัณฑ์ความปลอดภัยตรวจพบมัลแวร์ตัวเดิม\n\n## สิ่งที่ AI เปลี่ยน และสิ่งที่ไม่เปลี่ยน\n\nสิ่งที่เปลี่ยนคือความเร็ว จำนวน และต้นทุน การโจมตีที่เคยต้องใช้ผู้เชี่ยวชาญหลายคนทำได้ด้วยคนเดียว ข้อความหลอกที่เคยมีคำผิดตอนนี้เขียนได้เรียบร้อย ทำให้คำแนะนำเดิมที่ว่า \"ให้สังเกตภาษาแปลก ๆ\" จึงไม่น่าเชื่อถืออีกต่อไป ด้านช่องโหว่ รายงาน Verizon DBIR (Data Breach Investigations Report คือรายงานสถิติการละเมิดข้อมูลประจำปี) ฉบับ 19 พฤษภาคม 2026 พบว่าการเจาะผ่านช่องโหว่เป็นทางเข้าอันดับหนึ่งที่ร้อยละ 31 ของเหตุละเมิดข้อมูล แซงข้อมูลรับรองการเข้าใช้ที่ถูกขโมย เป็นครั้งแรกในรอบ 19 ปีของรายงาน ส่วน NCSC คาดว่า AI จะย่นเวลาระหว่างประกาศช่องโหว่กับการถูกโจมตีลงอีก สิ่งที่ไม่เปลี่ยนคือเป้าหมายและกลไกของการโจมตี ผู้โจมตียังต้องการเงิน ข้อมูลรับรองการเข้าใช้ หรือช่องโหว่ที่ยังไม่ได้ปะ NCSC ประเมินว่าการโจมตีอัตโนมัติครบวงจรสำหรับผู้โจมตีระดับสูง (advanced actors) ยังไม่น่าจะเกิดก่อนปี 2027 และ Anthropic รายงานว่า AI บางครั้งสร้างข้อมูลรับรองที่ไม่มีจริงขึ้นมาเอง (hallucination คือการแต่งข้อมูลผิดโดยดูมั่นใจ) ข้อเท็จจริงเหล่านี้ชี้ว่ามาตรการพื้นฐานยังช่วยลดความเสี่ยงได้ ความเห็นของเรา: AI ทำให้จุดอ่อนที่มีอยู่เดิมถูกโจมตีได้เร็วขึ้น มากกว่าสร้างการโจมตีที่ป้องกันไม่ได้เลย\n\n## ชั้นแรก: ยืนยันตัวตนก่อนทำสิ่งที่ย้ายเงินหรือสิทธิ์\n\nเสียงและวิดีโอปลอมอาจเนียนจนคนแยกไม่ออก วิธีป้องกันที่พึ่งได้จึงเป็นขั้นตอนที่ยังใช้ได้ผล แม้ของปลอมจะสมบูรณ์แบบ รายละเอียดของการหลอกด้วยเสียงและวิดีโอดูได้ใน [deepfake และการหลอกด้วย AI](post:deepfake-ai-social-engineering) ที่นี่ขอสรุปเป็นกติกาสามข้อ ข้อแรก คำขอโอนเงิน เปลี่ยนบัญชีรับเงิน หรือขอรหัสเข้าใช้ ต้องยืนยันซ้ำด้วยการโทรกลับ (out-of-band callback คือยืนยันผ่านอีกช่องทางหนึ่ง) ไปยังเบอร์ที่มีอยู่ในระบบเดิม ไม่ใช่เบอร์ที่มากับคำขอ ข้อสอง ยอดเกินเกณฑ์ที่กำหนดต้องมีผู้อนุมัติสองคน ข้อสาม ตกลงคำลับ (code word) ล่วงหน้าสำหรับผู้บริหารและฝ่ายการเงิน ตามที่ FBI แนะนำให้ครอบครัวใช้ และถือว่าการขอตรวจสอบเป็นเรื่องปกติ ไม่เสียมารยาท\n\n## ชั้นต่อไป: ให้ผู้โจมตีต่อยอดได้ยากขึ้น\n\n- **การยืนยันตัวตนที่ต้านฟิชชิง (phishing-resistant)**: passkey (กุญแจดิจิทัลที่ผูกกับอุปกรณ์และเว็บไซต์จริง) ไม่ทำงานบนเว็บปลอม จึงลดความเสี่ยงที่ผู้ใช้ถูกหลอกให้กรอกข้อมูลบนเว็บปลอมได้ ดู [Passkeys และ FIDO2](post:passkeys-fido2-explained) เริ่มจากผู้ดูแลระบบและผู้บริหารก่อน และอย่าบอกรหัสยืนยันแบบใช้ครั้งเดียวกับใครผ่านช่องทางใด ตามที่ IC3 เตือน\n- **ควบคุมอีเมลและตัวตน**: ตั้ง SPF (รายชื่อเซิร์ฟเวอร์ที่ส่งอีเมลแทนโดเมนได้), DKIM (ลายเซ็นดิจิทัลบนอีเมล) และ DMARC (นโยบายรับมืออีเมลที่ตรวจไม่ผ่าน) กรองไฟล์และลิงก์อันตราย และตรวจกฎส่งต่ออีเมลที่ผิดปกติ ดู [ความปลอดภัยอีเมล ฟิชชิง และ BEC](post:email-security-phishing-bec) (BEC คือการปลอมอีเมลธุรกิจเพื่อหลอกให้โอนเงิน)\n- **ปะช่องโหว่ให้เร็วและเลือกให้ถูก**: เมื่อเวลาระหว่างประกาศกับการโจมตีสั้นลง ให้ปะระบบที่เปิดสู่อินเทอร์เน็ตและช่องโหว่ที่ถูกใช้โจมตีจริงก่อน ดู [Patch management](post:patch-management-best-practice) (การบริหารการปะช่องโหว่)\n- **ตรวจจับและตอบสนองให้เร็ว**: ตั้งเป้าลดเวลาที่ผู้โจมตีอยู่ในระบบโดยไม่ถูกพบ NCSC และ Anthropic ต่างเสนอให้ฝั่งป้องกันใช้ AI ช่วยในเรื่องนี้ ดู [AI ในศูนย์เฝ้าระวัง กับการลดเวลาตรวจจับและตอบสนอง](post:ai-in-soc-mttd-mttr) (เวลาเฉลี่ยกว่าจะตรวจพบเหตุ (MTTD) และเวลาเฉลี่ยกว่าจะตอบสนองจนจบ (MTTR))\n\n## อย่าพึ่งพาตัวตรวจจับ AI และการจับผิดด้วยตาเพียงอย่างเดียว\n\nNCSC ระบุว่าไม่มีชุดอบรมใดสอนให้ผู้ใช้จับฟิชชิงได้ทุกครั้ง รวมถึงการทดสอบด้วยอีเมลฟิชชิงจำลอง และตัวอย่างที่ NCSC ยกเองก็เป็นอีเมลหลอกที่เขียนดีมาก การอบรมพนักงานจึงควรเปลี่ยนจาก \"ดูว่าข้อความแปลกไหม\" เป็น \"ถามว่าคำขอนี้ทำให้เงินหรือสิทธิ์ขยับหรือเปล่า\" แล้วทำตามขั้นตอนยืนยัน พร้อมช่องทางรายงานที่ง่ายและไม่ตำหนิคนที่เกือบพลาด IC3 แนะนำให้ดูความผิดปกติของภาพและเสียง แต่ความเห็นของเรา: เครื่องมือตรวจจับข้อความหรือเสียงจาก AI (AI detector) ให้ผลไม่แน่นอน ใช้เป็นสัญญาณเสริมได้ แต่ไม่ควรเป็นเหตุผลเดียวในการอนุมัติหรือปฏิเสธ\n\n## เริ่มต้นอย่างไร\n\n- **เขียนกติกายืนยันการจ่ายเงิน**: โทรกลับเบอร์เดิม อนุมัติสองคนเหนือยอดที่กำหนด และมีคำลับสำหรับผู้บริหารกับฝ่ายการเงิน\n- **เปิดใช้ passkey กับบัญชีเสี่ยงสูง**: ผู้ดูแลระบบ ผู้บริหาร ฝ่ายการเงิน และอีเมล\n- **จัดลำดับการปะช่องโหว่**: ระบบที่เปิดสู่อินเทอร์เน็ตและช่องโหว่ที่ถูกโจมตีจริงมาก่อน\n- **ปรับการอบรมพนักงาน**: เลิกสอนให้จับผิดภาษา สอนให้ยืนยันคำขอที่ย้ายเงินหรือสิทธิ์ และรายงานได้ง่าย\n- **ประเมินจุดอ่อนก่อน**: ทำ[แบบประเมินความพร้อมด้านความปลอดภัย](/assessment.html) เพื่อดูว่าชั้นไหนยังขาด ข้อมูลในบทความเป็นข้อมูลทั่วไป ไม่ใช่คำแนะนำทางกฎหมาย",
+      "body_en": "An AI-powered attack is an attacker using AI to speed up familiar work: writing deceptive messages, faking voice or video, researching victims and writing exploit code. This article summarises what official sources confirm is already happening as of December 2026, then sets out a layered defence an organisation can start now without waiting for new tools.\n\n## What attackers actually use AI for today\n\nWe look only at what agencies and AI developers report from their own evidence. The NCSC (the UK's National Cyber Security Centre) said in its May 2025 report that attackers already use AI for victim reconnaissance, vulnerability research and exploit development, and social engineering (tricking people into acting). The NCSC judges that AI strengthens existing methods, making them faster and more frequent, rather than creating wholly new attack types.\n\n- **More polished lures**: the FBI IC3 said in December 2024 that criminals use generative AI (AI that creates text, images, audio and video) to write messages quickly, translate away the spelling errors that used to be a giveaway, and create many fake profiles.\n- **Fake voice and video**: IC3 describes voice cloning (imitating a real person's voice) used to pose as a relative in an emergency, and live fake video chats posing as executives or officials. Its December 2025 update describes voice messages that may use AI-generated voices to impersonate senior US officials.\n- **AI doing some attack steps for humans**: Anthropic reported on 13 November 2025 that a group it assessed as Chinese state-sponsored used Claude Code (Anthropic's AI coding tool) to attempt intrusions at about 30 targets, succeeding in a small number. Anthropic estimated AI did 80-90% of the campaign, while humans chose targets and made the key decisions.\n- **Faster rebuilding of tools and malware**: Anthropic's September 2026 report says one group used AI to automatically rebuild malware after security products detected the original malware.\n\n## What AI changes and what it does not\n\nWhat changes is speed, volume and cost. Work that once needed several experts can be done by one person. Lures that once had spelling mistakes now read cleanly, so the old advice to \"watch for odd language\" is no longer reliable. On vulnerabilities, the Verizon DBIR report (Data Breach Investigations Report, the annual breach statistics report) of 19 May 2026 found exploitation of vulnerabilities was the top entry point at 31% of data breaches, overtaking stolen credentials for the first time in the report's 19 years, while the NCSC expects AI to shorten further the time between disclosure and exploitation. What does not change is the goal and the mechanism. Attackers still want money, credentials or unpatched weaknesses. The NCSC judges that fully automated end-to-end attacks by advanced actors are unlikely before 2027, and Anthropic reports that AI sometimes invents credentials that do not exist (hallucination, confidently stating false information). These facts indicate that basic controls can still reduce risk. Our view: AI lets existing weaknesses be exploited sooner, rather than creating attacks that cannot be defended at all.\n\n## Layer one: verify before money or access moves\n\nFake voice and video can be convincing enough that people may be unable to tell, so the dependable defence is a procedure that still works even when the fake is perfect. The details of voice and video fraud are in [deepfake and AI social engineering](post:deepfake-ai-social-engineering); here they reduce to three rules. First, any payment request, bank-detail change or request for an access code is confirmed by an out-of-band callback (verification over a second channel) to a number already on file, not the number that came with the request. Second, amounts above a set threshold need two approvers. Third, agree a code word in advance for executives and finance staff, as the FBI recommends families do, and treat asking for verification as normal, not rude.\n\n## The next layers: make it harder to follow through\n\n- **Phishing-resistant authentication**: a passkey (a digital key bound to the device and the genuine website) will not work on a fake site, which reduces the risk of users being tricked into entering details on one. See [Passkeys and FIDO2](post:passkeys-fido2-explained). Start with administrators and executives, and never read out a one-time code to anyone over any channel, as the IC3 warns.\n- **Email and identity controls**: set up SPF (a list of servers allowed to send email for a domain), DKIM (a digital signature on email) and DMARC (a policy for handling email that fails checks), filter dangerous files and links, and review unusual mail-forwarding rules. See [email security, phishing and BEC](post:email-security-phishing-bec) (BEC is faking business email to trick people into sending money).\n- **Patch faster and choose well**: as the time between disclosure and attack shrinks, patch internet-facing systems and actively exploited vulnerabilities first. See [Patch management](post:patch-management-best-practice) (managing the patching of vulnerabilities).\n- **Detect and respond faster**: aim to reduce the time an attacker stays in the system unnoticed. The NCSC and Anthropic both suggest defenders use AI to help with this. See [AI in the SOC and reducing MTTD and MTTR](post:ai-in-soc-mttd-mttr) (MTTD is the average time to detect an incident; MTTR is the average time to respond through to completion).\n\n## Do not rely on AI detectors or spotting fakes by eye alone\n\nThe NCSC states that no training package can teach users to spot every phishing attempt, including testing with simulated phishing emails, and the example the NCSC itself gives is a very well-written deceptive email. So staff training should shift from \"does this message look odd\" to \"does this request move money or access\", then following the verification step, with an easy reporting route and no blame for near misses. The IC3 suggests looking for visual and audio oddities, but our view: tools that detect AI-generated text or voice (AI detectors) give uncertain results. Use them as an extra signal, never as the only reason to approve or reject.\n\n## Where to start\n\n- **Write the payment-verification rule**: callback to the number on file, two approvers above a threshold, and a code word for executives and finance.\n- **Enable passkeys for high-risk accounts**: administrators, executives, finance and email.\n- **Prioritise patching**: internet-facing systems and actively exploited vulnerabilities first.\n- **Update staff training**: stop teaching language-spotting, teach verification of requests that move money or access, and make reporting easy.\n- **Assess your gaps first**: take the [security readiness assessment](/assessment.html) to see which layer is missing. This article is general information, not legal advice.",
+      "infographics": [
+        {
+          "type": "columns",
+          "afterBlock": 6,
+          "title_th": "AI เปลี่ยนอะไร และไม่เปลี่ยนอะไร",
+          "title_en": "What AI changes and what it does not",
+          "label_a_th": "เปลี่ยน",
+          "label_a_en": "Changes",
+          "label_b_th": "ไม่เปลี่ยน",
+          "label_b_en": "Does not change",
+          "items": [
+            {
+              "side": "a",
+              "label_th": "ความเร็วและจำนวน",
+              "label_en": "Speed and volume",
+              "detail_th": "โจมตีได้ถี่ขึ้นด้วยคนน้อยลง",
+              "detail_en": "more attacks with fewer people"
+            },
+            {
+              "side": "a",
+              "label_th": "ความเนียนของข้อความ",
+              "label_en": "Polish of lures",
+              "detail_th": "ไม่มีคำผิดให้จับ",
+              "detail_en": "no spelling errors to catch"
+            },
+            {
+              "side": "a",
+              "label_th": "เวลาจากประกาศถึงถูกโจมตี",
+              "label_en": "Disclosure-to-exploit time",
+              "detail_th": "NCSC คาดว่าสั้นลงอีก",
+              "detail_en": "NCSC expects it to shrink"
+            },
+            {
+              "side": "b",
+              "label_th": "เป้าหมายของผู้โจมตี",
+              "label_en": "Attacker goals",
+              "detail_th": "เงิน ข้อมูลรับรอง ช่องโหว่ที่ยังไม่ปะ",
+              "detail_en": "money, credentials, unpatched flaws"
+            },
+            {
+              "side": "b",
+              "label_th": "คนยังตัดสินใจจุดสำคัญ",
+              "label_en": "Humans decide key points",
+              "detail_th": "ตามรายงานของ Anthropic",
+              "detail_en": "per Anthropic's reports"
+            },
+            {
+              "side": "b",
+              "label_th": "มาตรการพื้นฐานยังใช้ได้",
+              "label_en": "Basics still work",
+              "detail_th": "ยืนยันซ้ำ, ปะช่องโหว่, passkey ช่วยลดความเสี่ยง",
+              "detail_en": "callback, patching and passkeys reduce risk"
+            }
+          ]
+        },
+        {
+          "type": "flow",
+          "afterBlock": 8,
+          "title_th": "คำขอโอนเงินด่วนจาก \"ผู้บริหาร\": ตัดสินใจอย่างไร",
+          "title_en": "An urgent payment request from an \"executive\": the decision path",
+          "items": [
+            {
+              "label_th": "ได้รับคำขอ",
+              "label_en": "Request arrives",
+              "detail_th": "เสียง วิดีโอ หรือข้อความ",
+              "detail_en": "voice, video or message",
+              "tone": "danger"
+            },
+            {
+              "label_th": "เงินหรือสิทธิ์ขยับไหม",
+              "label_en": "Does money or access move?",
+              "detail_th": "ถ้าใช่ ต้องยืนยันซ้ำ",
+              "detail_en": "if yes, verify again"
+            },
+            {
+              "label_th": "โทรกลับเบอร์เดิม",
+              "label_en": "Call back the number on file",
+              "detail_th": "ไม่ใช้เบอร์ที่มากับคำขอ",
+              "detail_en": "not the number sent"
+            },
+            {
+              "label_th": "อนุมัติสองคน",
+              "label_en": "Two approvers",
+              "detail_th": "เมื่อยอดเกินเกณฑ์",
+              "detail_en": "above the threshold",
+              "tone": "ok"
+            }
+          ]
+        },
+        {
+          "type": "hub",
+          "afterBlock": 10,
+          "title_th": "ชั้นป้องกันต่อการโจมตีที่ใช้ AI",
+          "title_en": "Defence layers against AI-powered attacks",
+          "center_th": "การโจมตีที่ใช้ AI",
+          "center_en": "AI-powered attack",
+          "center_note_th": "ไม่มีชั้นเดียวที่พอ",
+          "center_note_en": "no single layer is enough",
+          "items": [
+            {
+              "label_th": "ยืนยันซ้ำ",
+              "label_en": "Verify again",
+              "detail_th": "โทรกลับ อนุมัติสองคน คำลับ",
+              "detail_en": "callback, two approvers, code word"
+            },
+            {
+              "label_th": "Passkey",
+              "label_en": "Passkeys",
+              "detail_th": "ไม่ทำงานบนเว็บปลอม",
+              "detail_en": "do not work on fake sites"
+            },
+            {
+              "label_th": "อีเมลและตัวตน",
+              "label_en": "Email and identity",
+              "detail_th": "SPF DKIM DMARC และกรองลิงก์",
+              "detail_en": "SPF, DKIM, DMARC and link filtering"
+            },
+            {
+              "label_th": "ปะช่องโหว่",
+              "label_en": "Patching",
+              "detail_th": "ปะระบบเปิดสู่อินเทอร์เน็ตก่อน",
+              "detail_en": "internet-facing systems first"
+            },
+            {
+              "label_th": "ตรวจจับและตอบสนอง",
+              "label_en": "Detect and respond",
+              "detail_th": "ลดเวลาที่ผู้โจมตีอยู่ในระบบ",
+              "detail_en": "cut attacker dwell time"
+            }
+          ]
+        }
+      ],
+      "date": "2026-12-14",
+      "publish_at": "2026-12-14T08:00:00+07:00"
     }
   ]
 }
