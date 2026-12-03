@@ -16697,6 +16697,1144 @@
       ],
       "date": "2026-11-27",
       "publish_at": "2026-11-27T08:00:00+07:00"
+    },
+    {
+      "slug": "zero-trust-roadmap-where-to-start",
+      "tags": [
+        "Zero Trust",
+        "Roadmap",
+        "MFA",
+        "ZTNA",
+        "Segmentation"
+      ],
+      "title_th": "Zero Trust เริ่มตรงไหน: แผนงาน 4 ระยะสำหรับองค์กรที่ยังไม่เคยทำ",
+      "title_en": "Where to Start with Zero Trust: A 4-Phase Roadmap for Organizations Starting from Zero",
+      "summary_th": "Zero Trust เริ่มได้โดยไม่ต้องซื้อชุดผลิตภัณฑ์ ให้ทำบัญชีรายการก่อน ตามด้วยการยืนยันตัวตนหลายขั้นตอน (MFA) และ ZTNA กับแอปเดียว แล้วจึงแบ่งส่วนเครือข่ายและวัดผลทีละรอบ",
+      "summary_en": "Zero Trust can start without buying a product suite: inventory first, then MFA and ZTNA for one app, then segmentation and measurement in rounds.",
+      "body_th": "องค์กรที่ยังไม่เคยทำ Zero Trust (แนวคิดที่ไม่เชื่อใจใครโดยอัตโนมัติ ต้องตรวจสอบทุกครั้งที่ขอเข้าใช้) มักติดอยู่ที่คำถามเดียวว่าจะเริ่มตรงไหน คำตอบสั้น ๆ คือไม่ต้องซื้ออะไรก่อน ให้เริ่มจากรู้ว่ามีอะไรอยู่บ้าง แล้วทำมาตรการที่ได้ผลเร็วกับระบบที่สำคัญที่สุด บทความนี้เสนอแผนงาน 4 ระยะ และบอกด้วยว่าอะไรไม่ควรทำก่อน\n\nNIST SP 800-207 (มาตรฐานสถาปัตยกรรม Zero Trust ของสถาบันมาตรฐานและเทคโนโลยีแห่งสหรัฐฯ) เผยแพร่ฉบับสมบูรณ์เมื่อเดือนสิงหาคม 2020 ระบุว่า Zero Trust ไม่ให้ความเชื่อใจโดยปริยายจากตำแหน่งในเครือข่ายหรือการเป็นเจ้าของอุปกรณ์ ส่วน Zero Trust Maturity Model (โมเดลวัดความพร้อมของ CISA หน่วยงานด้านความมั่นคงไซเบอร์ของสหรัฐฯ) เวอร์ชัน 2.0 ออกเมื่อเดือนเมษายน 2023 แบ่งงานเป็น 5 เสา (ด้านหลักที่ต้องพัฒนา) คือ ตัวตน อุปกรณ์ เครือข่าย แอปและเวิร์กโหลด และข้อมูล แต่ละเสามี 4 ระดับความพร้อม เรียงจากต่ำไปสูง คือ Traditional (แบบดั้งเดิม) Initial (เริ่มต้น) Advanced (ก้าวหน้า) และ Optimal (เหมาะสมที่สุด) ณ เดือนธันวาคม 2026 หน้าเว็บของ CISA ยังแสดงเวอร์ชัน 2.0 เป็นฉบับปัจจุบัน ทั้งสองเอกสารไม่ได้กำหนดลำดับการทำแบบตายตัว แผน 4 ระยะด้านล่างจึงเป็นความเห็นของเรา โดยเรียงตามว่างานไหนลดความเสี่ยงได้มากเมื่อเทียบกับแรงที่ใช้\n\n## ระยะที่ 1: ทำบัญชีรายการ ว่ามีอะไรให้ปกป้อง\n\nถ้าไม่รู้ว่ามีอะไร ก็กำหนดนโยบายที่ถูกต้องไม่ได้ ความเห็นของเรา: ระยะนี้ใช้เวลาไม่มาก และไม่ต้องใช้เครื่องมือใหม่ (ขึ้นกับขนาดองค์กร) ให้ทำบัญชีรายการ (inventory คือรายชื่อสิ่งที่องค์กรมีอยู่) 4 กลุ่ม โดยเริ่มจากส่วนที่สำคัญต่อธุรกิจก่อน อย่าพยายามให้ครบทั้งองค์กรในรอบแรก\n\n- **ตัวตน**: รายชื่อผู้ใช้ทั้งพนักงาน ผู้รับเหมา และบัญชีที่ไม่ใช่คน เช่น service account (บัญชีที่โปรแกรมใช้ login แทนคน) พร้อมระบุว่าใครเป็นเจ้าของ บัญชีที่ไม่มีเจ้าของคือจุดเสี่ยง\n- **อุปกรณ์**: เครื่องคอมพิวเตอร์ มือถือ และเซิร์ฟเวอร์ แยกให้ชัดว่าเครื่องไหนองค์กรดูแล เครื่องไหนเป็นของส่วนตัว\n- **แอปพลิเคชัน**: ระบบภายใน ระบบบนคลาวด์ และบริการแบบ SaaS (ซอฟต์แวร์เช่าใช้ผ่านอินเทอร์เน็ต) ที่แต่ละแผนกสมัครใช้เอง รวมทั้งระบบเก่าที่เปลี่ยนวิธี login ไม่ได้\n- **ข้อมูล**: ข้อมูลสำคัญอยู่ที่ไหน ใครเข้าถึงได้ เช่น ข้อมูลลูกค้า ข้อมูลการเงิน และซอร์สโค้ด\n\n## ระยะที่ 2: มาตรการที่ได้ผลเร็ว\n\nเมื่อรู้ว่ามีอะไร ให้ทำสามเรื่องที่น่าจะลดความเสี่ยงได้มากโดยไม่ต้องรื้อระบบเดิม ทั้งสามเรื่องเป็นเรื่องตัวตนและการเข้าถึง ซึ่งเป็นด่านแรกที่ผู้โจมตีมักเจอ (ความเห็นของเรา)\n\n- **MFA (การยืนยันตัวตนหลายขั้นตอน)**: เปิดให้ผู้ดูแลระบบและอีเมลก่อน แล้วขยายไปทุกคน เลือกวิธีที่ทนฟิชชิงได้ (ผู้โจมตีหลอกเอารหัสไปใช้ต่อไม่ได้) เมื่อทำได้ ดู[MFA แบบไหนปลอดภัยกว่า](post:mfa-which-is-safer)\n- **Conditional Access (กฎที่ตัดสินทุกครั้งที่ login ว่าจะอนุญาต ขอหลักฐานเพิ่ม หรือบล็อก)**: เริ่มจากกฎง่าย ๆ เช่น บังคับ MFA และบล็อกอุปกรณ์ที่ไม่รู้จัก ดู[Conditional Access: กำหนดเงื่อนไขการเข้าใช้งานอย่างไร](post:conditional-access-guide) โดยเฉพาะวิธีเปิดใช้โดยไม่ล็อกผู้ดูแลระบบออกเอง\n- **ZTNA (การเข้าถึงเครือข่ายแบบ Zero Trust ที่ต่อให้เฉพาะแอปที่อนุญาต) กับแอปเดียว**: เลือกแอปสำคัญที่ผู้ใช้จากภายนอกเครือข่ายองค์กรเข้าบ่อย แล้วเปิดทางผ่าน ZTNA แทน VPN (อุโมงค์เข้ารหัสที่ต่อเครื่องเข้าเครือข่ายภายใน) ดู[ZTNA กับ VPN](post:ztna-vs-vpn)\n\n## ระยะที่ 3 และ 4: แบ่งส่วนเครือข่ายและวัดผล\n\nการแบ่งส่วนเครือข่าย (segmentation คือการแบ่งเครือข่ายเป็นโซน และควบคุมว่าอะไรผ่านระหว่างโซนได้) ช่วยให้ผู้โจมตีที่เข้ามาได้แล้ว เคลื่อนที่ต่อภายในเครือข่าย (lateral movement) ได้ยากขึ้น ให้เริ่มจากการกั้นระบบสำคัญออกจากเครือข่ายผู้ใช้ทั่วไป แล้วค่อยแบ่งละเอียดขึ้น ขั้นตอนที่ไม่ทำให้ระบบล่มอยู่ใน[Segmentation และ Micro-segmentation: เริ่มโดยไม่ทำระบบล่ม](post:network-segmentation-how-to) ระยะที่ 3 ต้องดูว่าระบบคุยกันอย่างไรก่อนปิดทราฟฟิก (ทราฟฟิกคือข้อมูลที่ไหลผ่านเครือข่าย) จึงใช้เวลานานกว่าสองระยะแรก ส่วนระยะที่ 4 ทำควบคู่กัน เพราะ Zero Trust ไม่มีวันจบ ระยะที่ 4 คือการวัดว่ามาตรการที่ทำไปได้ผลหรือไม่ แล้วนำมาจัดลำดับงานรอบถัดไป ตัวอย่างตัวชี้วัดที่ทำได้ทันทีโดยไม่ต้องมีสถิติจากภายนอก เช่น สัดส่วนบัญชีที่เปิด MFA สัดส่วนอุปกรณ์ที่อยู่ในบัญชีรายการ จำนวนแอปที่เข้าผ่าน ZTNA แบบรายแอปแทน VPN และจำนวนบัญชีที่ไม่มีเจ้าของ ควรเก็บ log (บันทึกเหตุการณ์ของระบบ) ของการ login ที่ถูกบล็อกไว้ดูด้วย แล้วทบทวนผลทุกไตรมาส\n\n## สิ่งที่ไม่ควรทำก่อน\n\n- **ซื้อผลิตภัณฑ์ Zero Trust ครบชุดก่อนมีบัญชีรายการ**: Zero Trust เป็นแนวทางที่ต้องปรับกระบวนการด้วย ไม่ใช่ผลิตภัณฑ์ชิ้นเดียว ตัวเครื่องมือจะไม่มีประโยชน์ถ้าไม่รู้ว่าต้องปกป้องอะไร\n- **แบ่งส่วนเครือข่ายทั้งองค์กรในครั้งเดียว**: การปิดทราฟฟิกโดยไม่รู้ว่าระบบคุยกันอย่างไร มักทำให้ระบบที่ใครสักคนต้องใช้หยุดทำงาน\n- **บังคับกฎเข้มกับทุกคนทันที**: ควรทดลองแบบแจ้งเตือนอย่างเดียวก่อน (report-only คือบันทึกว่ากฎจะบล็อกใคร แต่ยังไม่บล็อกจริง) และเตรียมบัญชีฉุกเฉินสำหรับผู้ดูแลระบบ (บัญชีสำรองที่ไม่ถูกกฎนี้บล็อก ใช้เมื่อกฎล็อกทุกคนออก)\n- **ตั้งเป้า Optimal ทุกเสาตั้งแต่ต้น**: ระดับ Optimal ของโมเดล CISA ต้องอาศัยระบบอัตโนมัติและข้อมูลที่เชื่อมถึงกันข้ามทุกเสา ความเห็นของเรา: ควรตั้งเป้าให้ขยับจาก Traditional ไป Initial ในเสาที่เสี่ยงที่สุดก่อน\n\n## เริ่มต้นอย่างไร\n\n- เลือกขอบเขตเล็ก ๆ ก่อน เช่น ผู้ดูแลระบบ อีเมล และแอปสำคัญ 1 ตัว แล้วทำบัญชีรายการของขอบเขตนั้นให้เสร็จ\n- เปิด MFA ให้บัญชีที่มีสิทธิ์สูง (ความเห็นของเรา: ควรทำได้ภายในสองสามสัปดาห์) แล้วตั้งกฎ Conditional Access แรก\n- ย้ายแอปหนึ่งตัวไปใช้ ZTNA และเทียบผลกับ VPN เดิมก่อนขยาย\n- ตั้งตัวชี้วัด 3-4 ตัวจากระยะที่ 4 และเก็บค่าเริ่มต้นไว้เปรียบเทียบ\n- ประเมินความพร้อมของตัวเองด้วย[แบบประเมินของ DynaSec](/assessment.html) แล้วนำผลมาจัดลำดับงาน บทความนี้เป็นข้อมูลทั่วไป ไม่ใช่คำแนะนำเฉพาะองค์กร",
+      "body_en": "An organization that has never done Zero Trust (an approach that trusts no one automatically and verifies every access request) usually gets stuck on one question: where to start. The short answer is that you should buy nothing first. Begin by knowing what you have, then apply the quick-win controls to your most important systems. This article gives a 4-phase roadmap and says what not to do first.\n\nNIST SP 800-207 (the Zero Trust architecture standard from the US National Institute of Standards and Technology) was published as a final document in August 2020. It states that zero trust grants no implicit trust based on network location or asset ownership. The Zero Trust Maturity Model (CISA's readiness model; CISA is the US cybersecurity agency) Version 2.0 was released in April 2023. It organizes the work into 5 pillars (the main areas to develop): identity, devices, networks, applications and workloads, and data. Each pillar has 4 readiness stages, ordered from lowest to highest: Traditional, Initial, Advanced and Optimal. As of December 2026 the CISA page still shows Version 2.0 as current. Neither document fixes a rigid order of work, so the 4 phases below are our view, ordered by how much risk each task reduces relative to the effort it takes.\n\n## Phase 1: build an inventory of what there is to protect\n\nWithout knowing what exists you cannot write correct policy. Our view: this phase takes little time and needs no new tools (depending on organization size). Build an inventory (a list of what the organization has) in 4 groups, starting with what matters most to the business. Do not try to cover the whole organization in the first pass.\n\n- **Identities**: a list of users including staff and contractors, and of non-human accounts such as service accounts (accounts that programs use to log in instead of people), with an owner for each. Accounts with no owner are a risk\n- **Devices**: computers, phones and servers, with a clear split between devices the organization manages and personal ones\n- **Applications**: internal systems, cloud systems, and SaaS (software rented over the internet) that departments signed up for on their own, including old systems whose sign-in method cannot be changed\n- **Data**: where the important data is and who can reach it, such as customer data, financial data and source code\n\n## Phase 2: quick wins\n\nOnce you know what you have, do three things that are likely to reduce risk a lot without rebuilding existing systems. All three concern identity and access, which is the first line attackers often meet (our view).\n\n- **MFA (multi-step sign-in verification)**: turn it on for administrators and email first, then everyone. Choose phishing-resistant methods (ones where an attacker cannot trick the user into giving up a code that is then reused) where possible. See [Which MFA Is Safer?](post:mfa-which-is-safer)\n- **Conditional Access (rules that decide at every sign-in whether to allow, ask for more proof, or block)**: start with simple rules, such as requiring MFA and blocking unknown devices. See [Conditional Access: Designing Access Conditions](post:conditional-access-guide), especially how to roll it out without locking administrators out\n- **ZTNA (zero trust network access, which connects a user only to the apps allowed) for one app**: pick an important app that users from outside the organization's network often reach and publish it through ZTNA instead of a VPN (an encrypted tunnel that puts a device onto the internal network). See [ZTNA vs VPN](post:ztna-vs-vpn)\n\n## Phases 3 and 4: segment the network, then measure\n\nSegmentation (dividing the network into zones and controlling what may pass between them) makes lateral movement (an attacker moving on from the first machine they reach) harder. Start by fencing critical systems off from the general user network, then divide more finely. The steps that avoid outages are in [Segmentation and Micro-segmentation: Starting Without Breaking Things](post:network-segmentation-how-to). Phase 3 takes longer than the first two because you must learn how systems talk to each other before blocking traffic (traffic is the data flowing across the network). Phase 4 runs alongside phase 3 because Zero Trust never ends. Phase 4 checks whether the controls work and uses the result to order the next round. Metrics you can collect right away without external statistics include the share of accounts with MFA, the share of devices in the inventory, the number of apps reached through per-app ZTNA instead of through VPN, and the number of accounts with no owner. Also keep logs (records of system events) of blocked sign-ins and review the results every quarter.\n\n## What not to do first\n\n- **Buy a full Zero Trust product suite before you have an inventory**: Zero Trust is an approach that also changes processes, not a single product. Tools help little if you do not know what to protect\n- **Segment the whole organization at once**: closing traffic without knowing how systems talk usually stops a system that someone depends on\n- **Enforce strict rules on everyone immediately**: trial in report-only mode first (it records whom a rule would block without actually blocking) and prepare emergency accounts for administrators (backup accounts exempt from the rule, used if the rule locks everyone out)\n- **Aim for Optimal in every pillar from day one**: the Optimal stage of the CISA model relies on automation and data linked together across all pillars. Our view: aim to move from Traditional to Initial in the riskiest pillar first\n\n## Where to start\n\n- Choose a small scope first, such as administrators, email and one key app, and finish the inventory for that scope\n- Turn on MFA for high-privilege accounts (our view: this should be doable within a few weeks), then set the first Conditional Access rule\n- Move one app to ZTNA and compare it with the existing VPN before expanding\n- Pick 3-4 metrics from phase 4 and record the starting values\n- Check your readiness with the [DynaSec assessment](/assessment.html) and use the result to order the work. This article is general information, not advice for a specific organization",
+      "infographics": [
+        {
+          "type": "steps",
+          "afterBlock": 2,
+          "title_th": "แผนงาน 4 ระยะ",
+          "title_en": "The 4-phase roadmap",
+          "items": [
+            {
+              "label_th": "ทำบัญชีรายการ",
+              "label_en": "Inventory",
+              "detail_th": "ตัวตน อุปกรณ์ แอป ข้อมูล",
+              "detail_en": "identities, devices, apps, data"
+            },
+            {
+              "label_th": "มาตรการที่ได้ผลเร็ว",
+              "label_en": "Quick wins",
+              "detail_th": "MFA, Conditional Access, ZTNA 1 แอป",
+              "detail_en": "MFA, Conditional Access, ZTNA for one app"
+            },
+            {
+              "label_th": "แบ่งส่วนเครือข่าย",
+              "label_en": "Segment",
+              "detail_th": "กั้นระบบสำคัญก่อน ค่อยแบ่งละเอียด",
+              "detail_en": "fence critical systems first, then refine"
+            },
+            {
+              "label_th": "วัดผล",
+              "label_en": "Measure",
+              "detail_th": "ตัวชี้วัดง่าย ๆ ทบทวนทุกไตรมาส",
+              "detail_en": "simple metrics, review quarterly"
+            }
+          ]
+        },
+        {
+          "type": "flow",
+          "afterBlock": 8,
+          "title_th": "ทำไมต้องทำ MFA กับ ZTNA ก่อน (ตัวอย่างเส้นทางโจมตี)",
+          "title_en": "Why MFA and ZTNA come first (example attack path)",
+          "items": [
+            {
+              "label_th": "รหัสผ่านถูกขโมย",
+              "label_en": "Password stolen",
+              "detail_th": "เช่น จากฟิชชิง",
+              "detail_en": "for example by phishing",
+              "tone": "danger"
+            },
+            {
+              "label_th": "login เข้า VPN",
+              "label_en": "Log in to VPN",
+              "detail_th": "ไม่มี MFA ขวางไว้",
+              "detail_en": "no MFA to stop it"
+            },
+            {
+              "label_th": "เครือข่ายไม่แบ่งส่วน",
+              "label_en": "Flat network",
+              "detail_th": "เข้าถึงได้ทั้งเครือข่าย",
+              "detail_en": "reach the whole network"
+            },
+            {
+              "label_th": "ถึงข้อมูลสำคัญ",
+              "label_en": "Reach key data",
+              "detail_th": "ไม่มีการแบ่งส่วนกั้น",
+              "detail_en": "no segmentation in the way"
+            },
+            {
+              "label_th": "MFA + ZTNA ช่วยตัดตรงนี้",
+              "label_en": "MFA + ZTNA break it here",
+              "detail_th": "ขอยืนยันเพิ่ม เปิดให้เฉพาะแอป",
+              "detail_en": "extra proof, one app only",
+              "tone": "ok"
+            }
+          ]
+        },
+        {
+          "type": "columns",
+          "afterBlock": 12,
+          "title_th": "ลำดับที่แนะนำ กับสิ่งที่ไม่ควรทำก่อน",
+          "title_en": "Recommended order versus what not to do first",
+          "label_a_th": "ไม่ควรทำก่อน",
+          "label_a_en": "Not first",
+          "label_b_th": "ควรทำก่อน",
+          "label_b_en": "Do first",
+          "items": [
+            {
+              "side": "a",
+              "label_th": "ซื้อชุดผลิตภัณฑ์",
+              "label_en": "Buy a suite",
+              "detail_th": "ยังไม่รู้ว่าต้องปกป้องอะไร",
+              "detail_en": "before knowing what to protect"
+            },
+            {
+              "side": "a",
+              "label_th": "แบ่งส่วนทั้งองค์กร",
+              "label_en": "Segment everything",
+              "detail_th": "เสี่ยงทำระบบหยุด",
+              "detail_en": "risks stopping systems"
+            },
+            {
+              "side": "a",
+              "label_th": "บังคับกฎเข้มทันที",
+              "label_en": "Strict rules at once",
+              "detail_th": "ล็อกผู้ใช้และผู้ดูแลออก",
+              "detail_en": "locks out users and admins"
+            },
+            {
+              "side": "b",
+              "label_th": "บัญชีรายการขอบเขตเล็ก",
+              "label_en": "Small-scope inventory",
+              "detail_th": "รู้ว่ามีอะไร",
+              "detail_en": "know what you have"
+            },
+            {
+              "side": "b",
+              "label_th": "MFA และกฎแรก",
+              "label_en": "MFA and a first rule",
+              "detail_th": "ทดลองแบบแจ้งเตือนก่อน",
+              "detail_en": "trial in report-only mode"
+            },
+            {
+              "side": "b",
+              "label_th": "ZTNA กับแอปเดียว",
+              "label_en": "ZTNA for one app",
+              "detail_th": "เทียบกับ VPN เดิม",
+              "detail_en": "compare with the old VPN"
+            }
+          ]
+        }
+      ],
+      "date": "2026-12-10",
+      "publish_at": "2026-12-10T08:00:00+07:00"
+    },
+    {
+      "slug": "microsegmentation-zero-trust",
+      "tags": [
+        "Microsegmentation",
+        "Zero Trust",
+        "Network Security",
+        "Lateral Movement"
+      ],
+      "title_th": "Microsegmentation: แบ่งเครือข่ายเป็นส่วนย่อยเพื่อจำกัดการลุกลาม",
+      "title_en": "Microsegmentation: Splitting the Network Into Small Parts to Limit Lateral Movement",
+      "summary_th": "Microsegmentation อนุญาตเฉพาะการสื่อสารที่ระบบต้องใช้เพื่อจำกัดการลุกลามในเครือข่าย ควรเริ่มจากเก็บบันทึกการเชื่อมต่อ (flow log) และทดลองกฎแบบแจ้งเตือนก่อนบล็อกจริง",
+      "summary_en": "Microsegmentation allows only the traffic each system needs, limiting lateral movement. Start with flow logs and monitor mode before real blocking.",
+      "body_th": "Microsegmentation (การแบ่งเครือข่ายเป็นส่วนย่อยระดับระบบหรือแอปแต่ละตัว) คือการกำหนดว่าระบบแต่ละตัวคุยกับระบบไหนได้บ้าง และบล็อกที่เหลือทั้งหมด เป็นส่วนหนึ่งของ Zero Trust (แนวคิดที่ไม่เชื่อใจใครโดยอัตโนมัติ ต้องตรวจสอบทุกครั้ง) เมื่อผู้โจมตีเข้าควบคุมเครื่องหนึ่งได้ ก็จะเดินต่อไปเครื่องอื่นได้ยากขึ้น บทความนี้อธิบายว่าต่างจาก VLAN และโซนไฟร์วอลล์อย่างไร มีวิธีบังคับใช้กี่แบบ และเริ่มอย่างไรไม่ให้ระบบล่ม ส่วนที่ซ้ำกับ [การแบ่งส่วนเครือข่ายทำอย่างไรไม่ให้ระบบล่ม](post:network-segmentation-how-to) เราไม่ลงรายละเอียดอีก\n\n## ต่างจาก VLAN และโซนไฟร์วอลล์อย่างไร\n\nVLAN (เครือข่ายย่อยเสมือนที่แบ่งเครื่องเป็นกลุ่มบนสวิตช์) และโซนไฟร์วอลล์ แบ่งเครือข่ายเป็นก้อนใหญ่ เช่น ผู้ใช้ เซิร์ฟเวอร์ และ DMZ (โซนกลางที่คั่นระหว่างอินเทอร์เน็ตกับเครือข่ายภายใน) ไฟร์วอลล์คุมทราฟฟิก (ข้อมูลที่ไหลผ่านเครือข่าย) ที่ข้ามโซนได้ดี แต่ทราฟฟิกแบบ east-west (การสื่อสารระหว่างเครื่องภายในโซนเดียวกัน) มักผ่านโดยไม่ถูกตรวจ เพราะถือว่าอยู่ฝั่งเดียวกันจึงเชื่อใจได้ ส่วนทราฟฟิกแบบ north-south คือทราฟฟิกที่เข้าออกระหว่างเครือข่ายกับภายนอก ไฟร์วอลล์ที่ขอบเครือข่ายเห็นส่วนนี้อยู่แล้ว\n\n- **VLAN และโซนไฟร์วอลล์**: ขอบเขตกว้าง กฎมักมีไม่มากนัก (ตามประสบการณ์ทั่วไป ไม่ใช่ตัวเลขจากแหล่งอ้างอิง) เหมาะเป็นฐานของเครือข่าย แต่เครื่องที่อยู่โซนเดียวกันคุยกันได้อิสระ\n- **Microsegmentation**: ขอบเขตแคบลงถึงระบบแต่ละตัว เช่น เว็บเซิร์ฟเวอร์คุยกับฐานข้อมูลได้เฉพาะพอร์ต (ช่องทางสื่อสารหมายเลขหนึ่งของเครื่อง) ที่แอปใช้ แม้อยู่โซนเดียวกัน\n- **ใช้ร่วมกัน**: ตามที่ CISA ระบุ microsegmentation ไม่ได้มาแทนการป้องกันหลายชั้น (defense in depth คือมีมาตรการซ้อนกันหลายชั้น) แต่เสริมกัน (ความเห็นของเรา: ควรมีโซนใหญ่ที่เรียบร้อยก่อน แล้วค่อยเพิ่มส่วนย่อยรอบระบบที่สำคัญ)\n\n## การลุกลามภายในเครือข่ายถูกจำกัดอย่างไร\n\nสมมติผู้โจมตียึดเครื่องของผู้ใช้ได้หนึ่งเครื่อง ถ้าเครื่องภายในโซนเดียวกันคุยกันได้อิสระ ผู้โจมตีก็สแกน (ไล่ตรวจว่าเครื่องไหนเปิดบริการอะไร) หาเครื่องอื่น แล้วลองเข้าฐานข้อมูลหรือเซิร์ฟเวอร์ไฟล์ต่อได้ นี่คือ lateral movement (การเคลื่อนที่ต่อภายในเครือข่าย) พอมี microsegmentation แบบ allow-list (อนุญาตเฉพาะที่ระบุไว้ ที่เหลือบล็อก) เครื่องผู้ใช้จะคุยได้เฉพาะระบบที่งานต้องใช้ การสแกนและการลองเข้าระบบอื่นถูกบล็อก และการพยายามเชื่อมต่อที่ผิดปกติกลายเป็นสัญญาณให้ตรวจจับได้ ตัวอย่างนี้เป็นแบบจำลองเพื่ออธิบายหลักการ ไม่ใช่เหตุการณ์จริง\n\n## วิธีบังคับใช้ 4 แบบ\n\n- **Agent บนเครื่อง** (ซอฟต์แวร์ที่ลงในเครื่อง): เห็นแอปและตัวตนละเอียด ใช้ต่อได้แม้เครื่องย้ายไปอยู่ที่อื่น แต่ต้องลงทุกเครื่อง และใช้กับอุปกรณ์เก่าหรือ OT (ระบบควบคุมเครื่องจักร) ไม่ได้เสมอไป\n- **ระดับ hypervisor** (ซอฟต์แวร์ที่รันเครื่องเสมือน): คุมทราฟฟิกระหว่างเครื่องเสมือนได้โดยไม่ลง agent แต่ใช้ได้เฉพาะแพลตฟอร์มนั้น\n- **ระดับเครือข่าย** (ไฟร์วอลล์ เราเตอร์ สวิตช์): ใช้อุปกรณ์เดิมได้ รวมถึงที่ลง agent ไม่ได้ แต่เห็นตัวตนผู้ใช้และแอปได้จำกัด\n- **Security group บนคลาวด์** (กฎไฟร์วอลล์เสมือนของผู้ให้บริการคลาวด์): ใช้ง่ายกับ workload (ระบบหรือโปรแกรมที่รันอยู่) บนคลาวด์ แต่ผูกกับผู้ให้บริการรายนั้น และกฎของแต่ละผู้ให้บริการต้องดูแลแยกกัน ความเห็นของเรา: องค์กรส่วนใหญ่ต้องผสมหลายแบบ ตามที่ CISA ก็คาดไว้ในเอกสาร Microsegmentation in Zero Trust Part One: Introduction and Planning (กรกฎาคม 2025 ณ เดือนธันวาคม 2026 หน้าเว็บ CISA ยังไม่แสดงตอนที่ 2)\n\n## เริ่มจากการมองเห็น แล้วบังคับใช้ทีหลัง\n\nNIST SP 800-207 (มาตรฐานสถาปัตยกรรม Zero Trust ของสถาบัน NIST สหรัฐฯ ฉบับสมบูรณ์ สิงหาคม 2020) แนะนำให้เริ่มแบบสังเกตการณ์ คือดูก่อนว่ากฎจะกระทบอะไร เพราะชุดกฎมักไม่ครบตั้งแต่รอบแรก ขั้นตอนที่ใช้ได้จริงคือเก็บ flow log (บันทึกว่าเครื่องไหนเชื่อมต่อกับเครื่องไหน) สักช่วงหนึ่งให้ครอบคลุมงานรายสัปดาห์และรายเดือน ร่างกฎ allow-list จากทราฟฟิก (การสื่อสารระหว่างเครื่อง) ที่เห็นจริง แล้วรันใน monitor mode (โหมดที่แจ้งเตือนเมื่อฝ่าฝืนกฎ แต่ยังไม่บล็อก) CISA เรียกโหมดนี้ว่า permissive mode เมื่อเจ้าของระบบยืนยันแล้วจึงเปลี่ยนเป็นบล็อกจริง ควรทำทีละแอป ไม่ทำทั้งองค์กรพร้อมกัน\n\n## กับดักที่พบบ่อย\n\n- **ระบบพังเพราะ dependency (สิ่งที่ระบบต้องพึ่งพา) ที่ลืม**: ตัวอย่างที่มักถูกลืมคืองานสำรองข้อมูล ตัวตรวจสอบสถานะระบบ (health probe) DNS (บริการแปลงชื่อเว็บเป็นที่อยู่เครื่อง) หรืองานรายเดือนที่ไม่มีใครจำได้ จึงต้องสังเกตนานพอและมีแผนย้อนกฎกลับ\n- **กฎงอกเกินควบคุม (rule sprawl)**: กฎเพิ่มเรื่อย ๆ โดยไม่มีเจ้าของหรือวันหมดอายุ ควรให้ทุกกฎมีเจ้าของและทบทวนเป็นรอบ\n- **ผูกกฎกับ IP** (ที่อยู่ของเครื่อง): ถ้าระบบย้ายที่อยู่หรือเพิ่มจำนวนเครื่อง ก็ต้องแก้กฎใหม่ NIST SP 800-207A (ฉบับสมบูรณ์ กันยายน 2023 ณ เดือนธันวาคม 2026) ชี้ทิศทางว่าควรเปลี่ยนจากการแบ่งตามเครือข่าย ไปใช้นโยบายที่อิงว่าแอปหรือบริการนั้นคือใคร (ตัวตนของแอปและบริการ)\n- **ไม่มีการเฝ้าระวัง**: กฎที่บล็อกแล้วไม่มีใครดูการแจ้งเตือน ก็พลาดสัญญาณการโจมตีไป\n\n## เริ่มต้นอย่างไร\n\n- **เลือกระบบสำคัญ 3-5 ระบบ** แล้วเริ่มจากระบบเดียว เช่น ฐานข้อมูลที่เก็บข้อมูลลูกค้า\n- **เปิด flow log** ก่อนเขียนกฎบล็อกแม้แต่ข้อเดียว และเก็บให้ครอบคลุมรอบงานเดือน\n- **ร่างกฎ allow-list และรันใน monitor mode** อย่างน้อยหนึ่งรอบงานเต็ม ให้เจ้าของระบบตรวจรายการ\n- **เตรียมแผนย้อนกฎ** ระบุว่าใครย้อนได้และใช้เวลาเท่าไร ก่อนเปลี่ยนเป็นบล็อกจริง ดูภาพรวมได้ใน [Zero Trust Architecture](post:zero-trust-architecture-guide) และเปรียบเทียบการเข้าถึงรายแอป (ZTNA คือการเปิดให้ผู้ใช้เข้าได้เฉพาะแอปที่อนุญาต) ใน [ZTNA กับ VPN](post:ztna-vs-vpn)\n- **ประเมินความพร้อมของเครือข่าย** ด้วย [แบบประเมินตนเอง](/assessment.html)",
+      "body_en": "Microsegmentation (splitting the network into small parts down to each system or app) means defining which system may talk to which, and blocking the rest, as part of Zero Trust (the idea of trusting nothing automatically and checking every time). When an attacker gains control of one machine, moving on to other machines becomes harder. This article explains how it differs from VLANs and firewall zones, the four ways to enforce it, and how to start without breaking systems. We do not repeat the detail already in [How to segment a network without breaking systems](post:network-segmentation-how-to).\n\n## How it differs from VLANs and firewall zones\n\nA VLAN (virtual network that groups machines on a switch) and a firewall zone split the network into large blocks such as users, servers and a DMZ (a middle zone between the internet and the internal network). Firewalls control traffic (data flowing across the network) that crosses zones well, but east-west traffic (communication between machines inside the same zone) often passes unchecked because machines on the same side are trusted. North-south traffic is traffic entering or leaving the network between the network and the outside; the firewall at the network edge already sees this part.\n\n- **VLANs and firewall zones**: wide boundaries, usually not many rules (general experience, not a figure from a source), a good base layer, but machines in the same zone talk freely\n- **Microsegmentation**: boundaries down to each system, for example a web server may reach the database only on the port (a numbered communication channel on a machine) the app uses, even inside one zone\n- **Use both**: as CISA states, microsegmentation does not replace layered defense (defense in depth means stacking several layers of protection) but adds to it (our view: get the large zones in order first, then add small segments around important systems)\n\n## How lateral movement is limited\n\nSuppose an attacker takes over one user machine. If machines inside the same zone can talk to each other freely, the attacker scans (checks which machines have which services open) for other machines and tries the database or file server next. This is lateral movement (moving onward inside the network). With allow-list microsegmentation (only what is listed is allowed, the rest is blocked), the user machine reaches only the systems the job needs. Scans and attempts on other systems are blocked, and the odd connection attempts become a signal for detection. This example is an illustrative model of the principle, not a real incident.\n\n## Four ways to enforce it\n\n- **Agent on the host** (software installed on the machine): sees apps and identity in detail and keeps working even if the machine moves elsewhere, but must be installed everywhere and may not work on old devices or OT (machine-control systems)\n- **Hypervisor level** (software that runs virtual machines): controls traffic between virtual machines without agents, but works only on that platform\n- **Network level** (firewalls, routers, switches): reuses existing devices, including those that cannot take an agent, but sees user identity and apps only in a limited way\n- **Cloud security groups** (virtual firewall rules of a cloud provider): easy for workloads (running systems or programs) in the cloud, but tied to that provider, and each provider's rules must be managed separately. Our view: most organisations need to mix several, as CISA also expects in Microsegmentation in Zero Trust Part One: Introduction and Planning (July 2025; as of December 2026 the CISA page does not yet show Part 2)\n\n## Start with visibility, enforce later\n\nNIST SP 800-207 (the Zero Trust architecture standard from the US NIST, final version August 2020) advises starting in observation mode, meaning you first see what the rules would affect, because rule sets are usually not complete the first time. A practical sequence is to collect flow logs (records of which machine connected to which) long enough to cover weekly and monthly jobs, draft allow-list rules from the traffic (communication between machines) actually seen, then run them in monitor mode (a mode that alerts on rule violations but does not yet block). CISA calls this permissive mode. Once system owners confirm the results, switch to real blocking. Do it one app at a time, not the whole organisation at once.\n\n## Common pitfalls\n\n- **Systems break on a forgotten dependency** (something the system relies on): commonly forgotten examples are backup jobs, health probes, DNS (the name-lookup service), or a monthly job nobody remembers, so observe long enough and keep a rollback plan\n- **Rule sprawl** (rules growing out of control): rules pile up with no owner or expiry, so give every rule an owner and review them on a cycle\n- **Rules tied to IP addresses** (the address of a machine): if a system changes address or adds more machines, rules must be rewritten. NIST SP 800-207A (final version, September 2023, as of December 2026) points toward moving from network-based segmentation to policies based on who the application or service is (application and service identity)\n- **No monitoring**: rules that block while nobody reads the alerts miss the signs of an attack\n\n## How to start\n\n- **Pick 3-5 important systems** and begin with one, such as the database holding customer data\n- **Turn on flow logs** before writing even one blocking rule, and keep them long enough to cover the monthly cycle\n- **Draft allow-list rules and run them in monitor mode** for at least one full work cycle, and have system owners review the list\n- **Prepare a rollback plan** saying who can roll back and how long it takes, before switching to real blocking. For the wider picture see [Zero Trust Architecture](post:zero-trust-architecture-guide), and for per-app access (ZTNA lets users reach only the apps they are allowed) see [ZTNA vs VPN](post:ztna-vs-vpn)\n- **Assess your network readiness** with the [self-assessment](/assessment.html)",
+      "infographics": [
+        {
+          "type": "columns",
+          "afterBlock": 4,
+          "title_th": "VLAN/โซนไฟร์วอลล์ กับ microsegmentation",
+          "title_en": "VLANs/firewall zones vs microsegmentation",
+          "label_a_th": "VLAN และโซน",
+          "label_a_en": "VLANs and zones",
+          "label_b_th": "Microsegmentation",
+          "label_b_en": "Microsegmentation",
+          "items": [
+            {
+              "side": "a",
+              "label_th": "ขอบเขตกว้าง",
+              "label_en": "Wide boundary",
+              "detail_th": "ทั้งโซนไว้ใจกันเอง",
+              "detail_en": "whole zone trusts itself"
+            },
+            {
+              "side": "a",
+              "label_th": "คุมทราฟฟิกข้ามโซน",
+              "label_en": "Controls cross-zone traffic",
+              "detail_th": "ทราฟฟิกในโซนเดียวกันมักไม่ถูกตรวจ",
+              "detail_en": "east-west inside a zone often unchecked"
+            },
+            {
+              "side": "b",
+              "label_th": "ขอบเขตระดับระบบ",
+              "label_en": "Per-system boundary",
+              "detail_th": "คุยได้เฉพาะคู่ที่ระบุไว้",
+              "detail_en": "only listed pairs can talk"
+            },
+            {
+              "side": "b",
+              "label_th": "คุมแม้อยู่โซนเดียวกัน",
+              "label_en": "Controls within one zone",
+              "detail_th": "อนุญาตเฉพาะที่ระบุ ที่เหลือบล็อก",
+              "detail_en": "allow-list, the rest is blocked"
+            }
+          ]
+        },
+        {
+          "type": "flow",
+          "afterBlock": 6,
+          "title_th": "เส้นทางลุกลามเมื่อมี allow-list",
+          "title_en": "Attack path with an allow-list",
+          "items": [
+            {
+              "label_th": "ยึดเครื่องผู้ใช้",
+              "label_en": "User machine taken",
+              "detail_th": "จุดเริ่มต้นของผู้โจมตี",
+              "detail_en": "attacker's foothold"
+            },
+            {
+              "label_th": "สแกนหาเป้าหมาย",
+              "label_en": "Scan for targets",
+              "detail_th": "หาเครื่องอื่นในเครือข่าย",
+              "detail_en": "look for other machines"
+            },
+            {
+              "label_th": "ลองเข้าฐานข้อมูล",
+              "label_en": "Try the database",
+              "detail_th": "เป้าหมายของผู้โจมตี",
+              "detail_en": "the exploit step",
+              "tone": "danger"
+            },
+            {
+              "label_th": "กฎ allow-list บล็อก",
+              "label_en": "Allow-list blocks it",
+              "detail_th": "ไม่อยู่ในรายการอนุญาต",
+              "detail_en": "not on the allow list",
+              "tone": "ok"
+            },
+            {
+              "label_th": "แจ้งเตือน",
+              "label_en": "Alert raised",
+              "detail_th": "ทีมตรวจจับเห็นความผิดปกติ",
+              "detail_en": "detection sees the anomaly"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "afterBlock": 10,
+          "title_th": "จากการมองเห็นสู่การบังคับใช้",
+          "title_en": "From visibility to enforcement",
+          "items": [
+            {
+              "label_th": "เก็บ flow log",
+              "label_en": "Collect flow logs",
+              "detail_th": "ครอบคลุมงานรายสัปดาห์-รายเดือน",
+              "detail_en": "cover weekly and monthly jobs"
+            },
+            {
+              "label_th": "ร่างกฎ allow-list",
+              "label_en": "Draft allow-list rules",
+              "detail_th": "จากทราฟฟิกจริง ไม่ใช่แผนผัง",
+              "detail_en": "from real traffic, not diagrams"
+            },
+            {
+              "label_th": "รัน monitor mode",
+              "label_en": "Run monitor mode",
+              "detail_th": "แจ้งเตือนเมื่อฝ่าฝืน แต่ยังไม่บล็อก",
+              "detail_en": "alert on violations, no blocking"
+            },
+            {
+              "label_th": "เจ้าของระบบยืนยัน",
+              "label_en": "Owners confirm",
+              "detail_th": "ตรวจรายการที่ตกหล่นและปรับกฎ",
+              "detail_en": "review gaps and adjust rules"
+            },
+            {
+              "label_th": "บล็อกจริงและเฝ้าระวัง",
+              "label_en": "Enforce and monitor",
+              "detail_th": "มีแผนย้อนกฎกลับ",
+              "detail_en": "with a rollback plan"
+            }
+          ]
+        }
+      ],
+      "date": "2026-12-10",
+      "publish_at": "2026-12-10T18:00:00+07:00"
+    },
+    {
+      "slug": "device-trust-posture-check",
+      "tags": [
+        "Zero Trust",
+        "Device Trust",
+        "Endpoint",
+        "BYOD",
+        "Conditional Access"
+      ],
+      "title_th": "Device Trust: ตรวจสุขภาพเครื่องก่อนให้เข้าระบบ ตามหลัก Zero Trust",
+      "title_en": "Device Trust: Checking Device Health Before Granting Access, the Zero Trust Way",
+      "summary_th": "Zero Trust ตรวจทั้งผู้ใช้และเครื่อง บทความนี้อธิบายสิ่งที่ตรวจ ผลตรวจใช้ตัดสินสิทธิ์อย่างไร ทางเลือก BYOD และวิธีเปิดใช้โดยไม่ล็อกพนักงาน",
+      "summary_en": "Zero Trust checks the user and the device. This article covers what is checked, how results drive access, BYOD options, and a rollout that does not lock staff out.",
+      "body_th": "Device trust (การตรวจความน่าเชื่อถือของอุปกรณ์) คือการให้ระบบตรวจสภาพเครื่องที่ผู้ใช้ใช้งานก่อนอนุญาตให้เข้าระบบ เพราะรหัสผ่านที่ถูกต้องไม่ได้แปลว่าเครื่องนั้นปลอดภัย แนวคิด Zero Trust (ไม่เชื่อใจใครโดยอัตโนมัติ ต้องตรวจสอบทุกครั้ง) จึงให้ตรวจทั้งผู้ใช้และเครื่อง บทความนี้อธิบายว่าระบบตรวจอะไร ผลตรวจใช้ตัดสินสิทธิ์อย่างไร ทางเลือกสำหรับเครื่องส่วนตัว และวิธีเริ่มใช้โดยไม่ทำให้พนักงานเข้างานไม่ได้ โดยใช้เอกสารของ Microsoft Intune (บริการจัดการอุปกรณ์ของ Microsoft) เป็นตัวอย่าง ไม่ได้เป็นการแนะนำให้ซื้อผลิตภัณฑ์นี้ ข้อมูลในบทความนี้เป็นของ ณ ธันวาคม 2026\n\n## ระบบตรวจอะไรในเครื่องบ้าง\n\n- **เวอร์ชันระบบปฏิบัติการ (OS)**: เอกสาร Microsoft ระบุว่านโยบายกำหนดเวอร์ชัน OS ขั้นต่ำและขั้นสูงสุดได้ เครื่องที่ไม่ได้อัปเดตจึงถูกจัดเป็นไม่ผ่าน\n- **การเข้ารหัสดิสก์**: ตรวจว่าเปิดการเข้ารหัสข้อมูลในเครื่องไว้ เพื่อให้เครื่องหายแล้วข้อมูลยังอ่านไม่ได้\n- **เครื่องถูกดัดแปลงระบบ**: เช่น jailbreak หรือ root (การปลดล็อกระบบของมือถือให้ทำสิ่งที่ผู้ผลิตไม่อนุญาต) ซึ่งทำให้มาตรการความปลอดภัยของเครื่องเชื่อถือไม่ได้\n- **ระดับภัยคุกคามจากซอฟต์แวร์ป้องกัน**: Microsoft ระบุว่าองค์กรกำหนดระดับภัย (threat level) สูงสุดที่ยอมรับได้ โดยระดับภัยนี้รายงานมาจาก EDR (ซอฟต์แวร์ตรวจจับและตอบสนองภัยบนเครื่อง) หรือเครื่องมือที่เชื่อมกับ Intune จึงตรวจได้ว่า EDR ยังทำงานและไม่มีภัยค้างอยู่\n- **การตั้งรหัสล็อกเครื่อง**: ตรวจว่าตั้ง PIN หรือรหัสผ่านเครื่องไว้\n- **สถานะการจัดการ**: เครื่องที่องค์กรลงทะเบียนและจัดการไว้ (managed) ต่างจากเครื่องที่ระบบไม่รู้จัก (unmanaged) ซึ่งตรวจได้น้อยกว่ามาก\n- **การรับรองสุขภาพเครื่อง Windows**: Windows มีการตั้งค่า health attestation (ให้เครื่องรายงานสถานะตอนเปิดเครื่องเพื่อให้ระบบตรวจสอบ) ให้ตรวจเพิ่มได้\n\n## ผลตรวจกลายเป็นการตัดสินใจอย่างไร\n\nผลตรวจไม่ได้ใช้ดูเฉย ๆ แต่ถูกส่งต่อให้ระบบกำหนดสิทธิ์เข้าใช้ ตาม NIST SP 800-207 (มาตรฐาน Zero Trust ของสหรัฐฯ ฉบับสุดท้าย สิงหาคม 2020) ระบบต้องยืนยันตัวตนและกำหนดสิทธิ์ของทั้งผู้ใช้และอุปกรณ์ก่อนเริ่มเชื่อมต่อ และไม่ให้ความเชื่อใจเพียงเพราะเครื่องเป็นของบริษัท ตัวอย่างจาก Microsoft มีลำดับดังนี้ เครื่องลงทะเบียนกับ Intune แล้วระบบรายงานสถานะ compliant (ผ่านเกณฑ์) ไปที่ Microsoft Entra ID (ระบบบัญชีผู้ใช้และการยืนยันตัวตนของ Microsoft) จากนั้น Conditional Access (ชุดกฎที่ตัดสินทุกครั้งที่ login ว่าจะอนุญาต ขอยืนยันเพิ่ม หรือบล็อก) ใช้เงื่อนไข require device to be marked as compliant เพื่ออนุญาตหรือบล็อก ดูภาพรวมเพิ่มเติมที่ [Conditional Access: ออกแบบนโยบายโดยไม่ล็อกตัวเอง](post:conditional-access-guide) และ [Zero Trust Architecture](post:zero-trust-architecture-guide)\n\n## เครื่องส่วนตัว (BYOD) ทำได้กี่แบบ\n\n- **เครื่องที่องค์กรจัดการเต็มรูปแบบ**: ตรวจได้ครบที่สุดและเหมาะกับระบบสำคัญ\n- **ลงทะเบียนเครื่องส่วนตัวแบบแยกข้อมูลงาน**: เอกสาร Microsoft แนะนำ Apple User Enrollment (การลงทะเบียนที่แยกข้อมูลงานออกจากข้อมูลส่วนตัวบน iPhone) และ Android work profile (พื้นที่งานที่แยกจากพื้นที่ส่วนตัวบน Android) ตามเอกสาร Microsoft องค์กรเห็นข้อมูลของแอปงานเป็นหลัก ไม่เห็นแอปส่วนตัว\n- **App protection policy (นโยบายคุมเฉพาะแอปงาน) โดยไม่ลงทะเบียนเครื่อง**: เอกสาร Microsoft แนะนำให้ใช้กับเครื่องส่วนตัวที่ไม่ได้จัดการ กำหนด OS และ patch (ชุดแก้ไขช่องโหว่) ขั้นต่ำได้ แล้วเตือนหรือบล็อกเมื่อไม่ถึงเกณฑ์\n- **Resource portal (หน้าเว็บทางผ่านที่ไม่ต้องติดตั้งโปรแกรม)**: ดูเรื่องนี้ใน [ZTNA เทียบกับ VPN](post:ztna-vs-vpn) องค์กรเห็นสภาพเครื่องน้อย จึงควรให้เข้าถึงข้อมูลเฉพาะที่ความเสี่ยงต่ำ\n\n## ความล้มเหลวที่พบบ่อย\n\n- **ตั้งค่าเริ่มต้นหละหลวม**: ตาม Microsoft เครื่องที่ไม่มีนโยบาย compliance ถูกนับว่า compliant โดยค่าเริ่มต้น ถ้าใช้ร่วมกับ Conditional Access ควรเปลี่ยนเป็น Not compliant ไม่เช่นนั้นเครื่องที่ไม่ถูกตรวจจะผ่านได้\n- **เครื่องเงียบหาย**: ค่าเริ่มต้นคือถ้าเครื่องไม่รายงานสถานะภายใน 30 วัน (ปรับได้ 1 ถึง 120 วัน) จะถูกนับว่าไม่ผ่าน ผู้ใช้ที่ลาพักยาวจึงอาจเข้าไม่ได้เมื่อกลับมา\n- **ตรวจแล้วแก้ให้ไม่ได้**: บางข้อ OS แก้ให้เอง เช่น บังคับตั้ง PIN แต่บางข้อ เช่น การเข้ารหัสบน Android ระบบเพียงบล็อกเครื่องและแจ้งผู้ใช้ผ่านแอป Company Portal (แอปของ Microsoft ที่ผู้ใช้เปิดดูสถานะเครื่องของตน) ผู้ใช้ต้องแก้เอง\n- **ผลตรวจเก่า**: การประเมินขึ้นกับรอบที่เครื่องติดต่อกลับ ผลที่เห็นอาจล่าช้าจากสภาพจริง ความเห็นของเรา: อย่าถือว่าผลผ่านคือเครื่องปลอดภัยเสมอ ต้องดูร่วมกับสัญญาณอื่น\n\n- **ทำรายการเครื่อง**: แยกเครื่องที่องค์กรจัดการ เครื่องส่วนตัว และเครื่องที่ไม่รู้จัก ก่อนเขียนนโยบาย\n- **เริ่มแบบเตือนก่อนบล็อก**: Microsoft มีการส่งอีเมลแจ้งผู้ใช้ และตั้งช่วงผ่อนผัน (grace period) ก่อนจัดเป็นไม่ผ่านได้\n- **รัน report-only (โหมดบันทึกว่านโยบายจะทำอะไรโดยยังไม่บังคับ)**: ดูผลอย่างน้อยหนึ่งสัปดาห์ก่อนบังคับ ตามคำแนะนำในเอกสาร Conditional Access\n- **ทดลองกับกลุ่มนำร่อง**: เริ่มจากทีม IT แล้วขยายทีละแผนก\n- **เตรียมทางออก**: ยกเว้นบัญชีฉุกเฉิน (break-glass) และมีช่องทางให้ผู้ใช้ขอความช่วยเหลือเมื่อเครื่องไม่ผ่าน\n\n## เริ่มต้นอย่างไร\n\n- **เปลี่ยนค่าเริ่มต้นที่เสี่ยง**: ตรวจการตั้งค่าเครื่องที่ไม่มีนโยบาย และเริ่มกำหนดเกณฑ์ขั้นต่ำ 3 ข้อคือ OS ล่าสุด เข้ารหัสดิสก์ และ EDR ทำงาน\n- **เลือกทางสำหรับ BYOD**: ตัดสินใจว่าเครื่องส่วนตัวจะใช้การแยกข้อมูลงานหรือคุมเฉพาะแอป\n- **เปิดแบบเตือนและ report-only**: แจ้งพนักงานล่วงหน้า แล้วค่อยบังคับทีละกลุ่ม\n- **เสริมด้วยการยืนยันตัวตนที่ทนฟิชชิง**: อ่าน [Passkeys ในองค์กร](post:passkeys-enterprise-rollout) เพราะตรวจเครื่องอย่างเดียวไม่พอ\n- **ประเมินช่องว่างของตัวเอง**: ใช้ [แบบประเมินตนเอง](/assessment.html) เพื่อดูว่าควรปิดช่องว่างด้านอุปกรณ์และตัวตนข้อไหนก่อน\n\n## แหล่งอ้างอิง\n\n- [Microsoft Learn: Device compliance policies in Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/overview): เกณฑ์ compliance การทำงานกับ Conditional Access ค่าเริ่มต้นและระยะเวลา 30 วัน\n- [Microsoft Learn: BYOD software updates in Intune](https://learn.microsoft.com/en-us/intune/device-updates/byod-planning-guide): ทางเลือกสำหรับเครื่องส่วนตัวและ grace period\n- [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final): การยืนยันตัวตนผู้ใช้และอุปกรณ์ก่อนเริ่มเชื่อมต่อ",
+      "body_en": "Device trust means having the system check the condition of the machine a person is using before it lets them in, because a correct password does not mean the machine is safe. Zero Trust (never trust automatically, verify every time) therefore checks both the user and the device. This article explains what is checked, how the result feeds the access decision, the options for personal devices, and how to start without locking staff out. It uses Microsoft Intune (Microsoft's device management service) documentation as an example and does not recommend buying this product. Information in this article is as of December 2026.\n\n## What is checked on the device\n\n- **Operating system (OS) version**: Microsoft's documentation says a policy can set a minimum and maximum OS version, so an unpatched device is marked noncompliant.\n- **Disk encryption**: check that data on the device is encrypted so a lost machine does not expose its contents.\n- **Tampered devices**: for example jailbroken or rooted (a phone unlocked to do what the maker does not allow), where the device's own protections cannot be trusted.\n- **Threat level from protection software**: Microsoft says the organization sets the highest threat level it will accept, and this level is reported by EDR (software that detects and responds to threats on the device) or another tool integrated with Intune, so you can check that EDR is running and no threat is outstanding.\n- **Screen lock**: check that a PIN or device password is set.\n- **Management status**: a device the organization has enrolled and manages (managed) differs from one the system does not know (unmanaged), which can be checked far less.\n- **Windows health attestation**: Windows has a health attestation setting (the device reports its state at startup so the system can verify it) that adds a check.\n\n## How the result becomes a decision\n\nThe result is not only for display; it is passed to the system that decides access. According to NIST SP 800-207 (the US zero trust standard, final version August 2020), the user and the device must be authenticated and authorized before a session begins, and trust is not granted just because a device is company-owned. Microsoft's example runs in this order: the device enrolls in Intune, the system reports a compliant status to Microsoft Entra ID (Microsoft's user account and identity verification system), and then Conditional Access (a set of rules that decides at each login to allow, ask for more proof, or block) uses the condition require device to be marked as compliant to allow or block. For a broader overview see [Conditional Access: design policies without locking yourself out](post:conditional-access-guide) and [Zero Trust Architecture](post:zero-trust-architecture-guide).\n\n## Personal devices (BYOD): the options\n\n- **Fully managed organization devices**: the most complete checks, suited to critical systems.\n- **Enroll a personal device with work data separated**: Microsoft's documentation recommends Apple User Enrollment (enrollment that separates work data from personal data on iPhone) and Android work profile (a work area separate from the personal area on Android). According to Microsoft's documentation, the organization mainly sees data from work apps, not personal apps.\n- **App protection policy (a policy that controls only work apps) without enrolling the device**: Microsoft's documentation recommends it for unmanaged personal devices; it can set a minimum OS and patch (security fix) version, then warn or block when the device falls short.\n- **Resource portal (a web gateway needing no installed software)**: see [ZTNA vs VPN](post:ztna-vs-vpn). The organization sees little of the device, so limit it to lower-risk data.\n\n## Common failure modes\n\n- **Loose defaults**: per Microsoft, a device with no compliance policy is counted as compliant by default; if you use Conditional Access, change it to Not compliant, or unchecked devices will pass.\n- **Silent devices**: by default a device that does not report its status within 30 days (adjustable from 1 to 120 days) is treated as noncompliant, so someone returning from long leave may be locked out.\n- **Check that cannot be fixed automatically**: some items the OS fixes itself, such as forcing a PIN, but for others, such as encryption on Android, the system only blocks the device and tells the user through the Company Portal app (Microsoft's app where users view the status of their own device), and the user must fix it.\n- **Stale results**: evaluation depends on when the device checks in, so what you see may lag reality. Our view: do not treat a pass as proof the device is safe; read it together with other signals.\n\n- **Take inventory**: separate organization-managed, personal and unknown devices before writing policy.\n- **Warn before blocking**: Microsoft supports emailing users and setting a grace period before marking a device noncompliant.\n- **Run report-only (a mode that records what a policy would do without enforcing it)**: watch for at least one week before enforcing, as the Conditional Access documentation suggests.\n- **Pilot with a small group**: start with the IT team, then widen department by department.\n- **Prepare an exit**: exclude emergency (break-glass) accounts and give users a way to ask for help when a device fails.\n\n## Where to start\n\n- **Fix risky defaults**: check how devices with no policy are treated, and set three minimum rules: current OS, disk encryption and EDR running.\n- **Choose the BYOD path**: decide whether personal devices use work-data separation or app-only control.\n- **Warn and report-only first**: tell staff in advance, then enforce group by group.\n- **Add phishing-resistant sign-in**: read [Passkeys in the enterprise](post:passkeys-enterprise-rollout), since checking the device alone is not enough.\n- **Assess your own gaps**: use the [self-assessment](/assessment.html) to see which device and identity gaps to close first.\n\n## References\n\n- [Microsoft Learn: Device compliance policies in Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/overview): compliance rules, Conditional Access integration, defaults and the 30-day period\n- [Microsoft Learn: BYOD software updates in Intune](https://learn.microsoft.com/en-us/intune/device-updates/byod-planning-guide): personal device options and grace period\n- [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final): user and device authenticated before a session begins",
+      "infographics": [
+        {
+          "type": "flow",
+          "title_th": "ผลตรวจเครื่องกลายเป็นสิทธิ์เข้าใช้",
+          "title_en": "From device check to access",
+          "items": [
+            {
+              "label_th": "เครื่องรายงานสถานะ",
+              "label_en": "Device reports",
+              "detail_th": "OS, การเข้ารหัส, EDR",
+              "detail_en": "OS, encryption, EDR"
+            },
+            {
+              "label_th": "ประเมินตามเกณฑ์",
+              "label_en": "Evaluate rules",
+              "detail_th": "ผ่านหรือไม่ผ่าน",
+              "detail_en": "compliant or not"
+            },
+            {
+              "label_th": "ส่งผลให้ระบบยืนยันตัวตน",
+              "label_en": "Send to identity",
+              "detail_th": "ถึง Entra ID",
+              "detail_en": "to Entra ID"
+            },
+            {
+              "label_th": "อนุญาต",
+              "label_en": "Allow",
+              "detail_th": "เครื่องผ่านเกณฑ์",
+              "detail_en": "device compliant",
+              "tone": "ok"
+            },
+            {
+              "label_th": "บล็อกและแจ้งผู้ใช้",
+              "label_en": "Block and notify",
+              "detail_th": "ให้แก้แล้วลองใหม่",
+              "detail_en": "fix and retry",
+              "tone": "danger"
+            }
+          ],
+          "afterBlock": 5
+        },
+        {
+          "type": "columns",
+          "title_th": "เครื่องที่จัดการ กับ เครื่องส่วนตัว",
+          "title_en": "Managed versus personal device",
+          "label_a_th": "เครื่องที่องค์กรจัดการ",
+          "label_a_en": "Managed device",
+          "label_b_th": "เครื่องส่วนตัว",
+          "label_b_en": "Personal device",
+          "items": [
+            {
+              "side": "a",
+              "label_th": "ตรวจได้ครบ",
+              "label_en": "Full checks",
+              "detail_th": "OS, การเข้ารหัส, EDR",
+              "detail_en": "OS, encryption, EDR"
+            },
+            {
+              "side": "a",
+              "label_th": "แก้ไขจากระยะไกลได้",
+              "label_en": "Remote actions",
+              "detail_th": "ล็อกหรือลบข้อมูลงาน",
+              "detail_en": "lock or wipe work data"
+            },
+            {
+              "side": "b",
+              "label_th": "เห็นเฉพาะส่วนงาน",
+              "label_en": "Work part only",
+              "detail_th": "แยกข้อมูลงานจากส่วนตัว",
+              "detail_en": "work separate from personal"
+            },
+            {
+              "side": "b",
+              "label_th": "คุมที่ระดับแอป",
+              "label_en": "App-level control",
+              "detail_th": "ตั้ง OS ขั้นต่ำ เตือนหรือบล็อก",
+              "detail_en": "minimum OS, warn or block"
+            }
+          ],
+          "afterBlock": 7
+        },
+        {
+          "type": "steps",
+          "title_th": "เปิดใช้โดยไม่ล็อกพนักงาน",
+          "title_en": "Roll out without locking staff out",
+          "items": [
+            {
+              "label_th": "ทำรายการเครื่อง",
+              "label_en": "Inventory devices",
+              "detail_th": "แยกจัดการ ส่วนตัว ไม่รู้จัก",
+              "detail_en": "managed, personal, unknown"
+            },
+            {
+              "label_th": "รัน report-only",
+              "label_en": "Report-only",
+              "detail_th": "ดูผลอย่างน้อย 1 สัปดาห์",
+              "detail_en": "watch at least a week"
+            },
+            {
+              "label_th": "เตือนและผ่อนผัน",
+              "label_en": "Warn with grace",
+              "detail_th": "อีเมลแจ้งและช่วงผ่อนผัน",
+              "detail_en": "email and grace period"
+            },
+            {
+              "label_th": "นำร่องแล้วบังคับ",
+              "label_en": "Pilot then enforce",
+              "detail_th": "ทีละกลุ่ม พร้อมทางออก",
+              "detail_en": "group by group, with exit"
+            }
+          ],
+          "afterBlock": 10
+        }
+      ],
+      "date": "2026-12-11",
+      "publish_at": "2026-12-11T08:00:00+07:00"
+    },
+    {
+      "slug": "zero-trust-data-centric-protection",
+      "tags": [
+        "Zero Trust",
+        "Data Security",
+        "Classification",
+        "Encryption",
+        "DLP"
+      ],
+      "title_th": "Zero Trust ฝั่งข้อมูล: จัดชั้นความลับและคุมสิทธิ์ที่ตัวข้อมูล",
+      "title_en": "Data-Centric Zero Trust: Classify Data and Control Access at the Data",
+      "summary_th": "Zero Trust ฝั่งข้อมูลคือการติดป้ายความลับ ให้สิทธิ์เท่าที่จำเป็น เข้ารหัสและคุมกุญแจ และบันทึกว่าใครเปิดอ่าน เริ่มจากข้อมูลสำคัญ 3-5 ชุด",
+      "summary_en": "Data-centric Zero Trust puts labels, least-privilege access, encryption with key control, and access logs on the data itself. Start with 3-5 critical data sets.",
+      "body_th": "Zero Trust (แนวคิดที่ไม่เชื่อใจใครโดยอัตโนมัติ ต้องตรวจสอบทุกครั้ง) ฝั่งข้อมูล คือการวางมาตรการที่ตัวข้อมูลเอง ไม่ใช่แค่ที่รั้วเครือข่ายรอบข้อมูล ข้อมูลแต่ละชุดมีป้ายบอกระดับความลับ ให้สิทธิ์เท่าที่จำเป็น เข้ารหัส และมีบันทึกว่าใครเปิดอ่าน (ข้อมูลมาตรฐานในบทความนี้เป็นของ ณ ธันวาคม 2026) บทความนี้อธิบายว่าส่วนเหล่านี้ทำงานร่วมกันอย่างไร และองค์กรเริ่มจากข้อมูลสำคัญ 3-5 ชุดได้อย่างไร\n\n## ทำไมต้องมองที่ตัวข้อมูล\n\nNIST SP 800-207 (เอกสารมาตรฐานสถาปัตยกรรม Zero Trust ของสหรัฐฯ เผยแพร่เดือนสิงหาคม 2020) ระบุว่าตำแหน่งในเครือข่ายหรือการเป็นเจ้าของอุปกรณ์เพียงอย่างเดียวไม่ควรทำให้เกิดความเชื่อใจ ถ้าผู้โจมตีเข้ามาอยู่ในเครือข่ายได้ ข้อมูลที่ป้องกันด้วยรั้วเครือข่ายอย่างเดียวก็อาจถูกเปิดอ่านได้ CISA (หน่วยงานความมั่นคงไซเบอร์ของสหรัฐฯ) จึงจัดข้อมูลเป็นหนึ่งในห้าเสาหลักของ Zero Trust Maturity Model (แบบจำลองวัดระดับความพร้อม Zero Trust) เวอร์ชัน 2.0 ฉบับเมษายน 2023 ซึ่งเป็นฉบับล่าสุดที่เราพบ ณ ธันวาคม 2026 อีกสี่เสาคือตัวตน อุปกรณ์ เครือข่าย และแอปพลิเคชันกับเวิร์กโหลด (workload คือระบบหรืองานที่รันอยู่บนเซิร์ฟเวอร์หรือคลาวด์) เสาข้อมูลแบ่งเป็นหน้าที่ย่อยดังรายการต่อไปนี้ ซึ่งเอกสารของ Microsoft Learn สรุปไว้โดยอ้างคำอธิบายของ CISA\n\n- **จัดทำบัญชีข้อมูล**: รู้ว่ามีข้อมูลอะไรอยู่ที่ไหน\n- **จัดหมวดหมู่ข้อมูล**: กำหนดป้ายระดับความลับ\n- **ความพร้อมใช้งาน**: ข้อมูลเข้าถึงได้เมื่อจำเป็น เช่น มีสำรองนอกสถานที่\n- **การเข้าถึงข้อมูล**: ใครเปิดอ่านหรือแก้ไขได้\n- **การเข้ารหัส**: ป้องกันข้อมูลที่เก็บอยู่ ส่งผ่านเครือข่าย และกำลังใช้งาน\n- **การมองเห็นและวิเคราะห์**: บันทึกและตรวจดูการเข้าถึง\n- **ระบบอัตโนมัติ**: ใช้เครื่องมือช่วยบังคับนโยบายแทนการทำมือ\n- **ธรรมาภิบาล**: การกำกับดูแลข้อมูลด้วยนโยบาย ตลอดอายุของข้อมูล\n\n## ป้ายชั้นความลับและสิทธิ์เท่าที่จำเป็น\n\nป้ายชั้นความลับ (classification label) คือข้อมูลกำกับที่ติดไปกับไฟล์หรือฐานข้อมูล เช่น สาธารณะ ใช้ภายใน ลับ ลับมาก ป้ายนี้เป็นจุดเริ่มต้น เพราะนโยบายอื่นอ้างอิงป้ายได้ เช่น ไฟล์ที่ติดป้าย \"ลับมาก\" เปิดได้เฉพาะกลุ่มที่ระบุ วิธีกำหนดระดับและติดป้ายอธิบายไว้ใน [Data Classification: คู่มือจัดชั้นข้อมูลแบบลงมือทำ](post:data-classification-how-to) บทความนี้จึงไม่ซ้ำรายละเอียดนั้น\n\nในหน้าที่การเข้าถึงข้อมูล CISA อธิบายความก้าวหน้าไว้สามขั้น ขั้นเริ่มต้นเริ่มใช้ระบบคุมสิทธิ์อัตโนมัติ ที่มีหลัก least privilege (สิทธิ์เท่าที่จำเป็น คือให้เข้าถึงได้เฉพาะสิ่งที่งานต้องใช้) ปนอยู่บางส่วน ขั้นสูงใช้หลายปัจจัยประกอบกัน เช่น ตัวตน ความเสี่ยงของอุปกรณ์ แอปพลิเคชัน และหมวดหมู่ของข้อมูล พร้อมจำกัดเวลาเมื่อเหมาะสม ขั้นเหมาะสมที่สุดให้สิทธิ์เฉพาะตอนที่ต้องใช้และเท่าที่พอดีกับงาน (just-in-time และ just-enough) และทบทวนสิทธิ์อย่างต่อเนื่อง\n\n## เข้ารหัสและคุมกุญแจ\n\nการเข้ารหัสทำให้ไฟล์ที่หลุดออกไปอ่านไม่ออก แต่ผลจริงขึ้นกับว่าใครถือกุญแจ (key คือค่าลับที่ใช้ล็อกและปลดล็อกข้อมูล) CISA อธิบายขั้นเริ่มต้นไว้ว่า ให้เข้ารหัสข้อมูลที่ส่งผ่านเครือข่ายทั้งหมด ส่วนข้อมูลที่เก็บอยู่หรือกำลังใช้งานให้เข้ารหัสเท่าที่ทำได้ และเริ่มกำหนดนโยบายจัดการกุญแจ ขั้นสูงกำหนดว่ากุญแจต้องไม่ถูกเขียนฝังไว้ในโค้ดโปรแกรม (hard-coded)และต้องเปลี่ยนเป็นระยะ ขั้นเหมาะสมที่สุดใช้หลักสิทธิ์เท่าที่จำเป็นกับการเข้าถึงกุญแจด้วย ความเห็นของเรา: ถ้าคนที่ไม่ควรอ่านข้อมูลยังใช้กุญแจได้ การเข้ารหัสแทบไม่เพิ่มการป้องกัน รายละเอียดเรื่อง KMS (ระบบจัดการกุญแจ) และ HSM (อุปกรณ์ฮาร์ดแวร์เก็บกุญแจ) อยู่ใน [การจัดการกุญแจเข้ารหัส: KMS, HSM และ BYOK](post:encryption-key-management-kms-hsm-byok)\n\n## DLP และบันทึกการเข้าถึง\n\nDLP (ระบบป้องกันข้อมูลรั่วไหล) ใช้ป้ายชั้นความลับเป็นเงื่อนไขได้ เช่น บล็อกการส่งไฟล์ \"ลับ\" ไปภายนอก รายละเอียดการตั้งค่าอยู่ใน [DLP คืออะไร](post:dlp-data-loss-prevention) ส่วนบันทึกการเข้าถึง (log) ควรเก็บว่าใครเปิดข้อมูลชุดสำคัญ เมื่อไร จากอุปกรณ์ไหน เพื่อตรวจพบการเข้าถึงผิดปกติและสอบสวนย้อนหลังได้ แนวทางว่าควรเก็บอะไรและนานเท่าไรอยู่ใน [Log Management: เก็บอะไร นานเท่าไร](post:log-management-what-to-log-how-long) ผลที่ได้ไม่ใช่การห้ามทุกอย่าง แต่เป็นการอนุญาตตามนโยบายและมีหลักฐานย้อนดู\n\n## เริ่มต้นอย่างไร\n\n- **เลือกข้อมูลสำคัญ 3-5 ชุด**: เช่น ข้อมูลลูกค้า ข้อมูลบุคลากร ข้อมูลการเงิน ซอร์สโค้ด และสัญญาสำคัญ ยังไม่ต้องจัดทั้งองค์กร\n- **ระบุเจ้าของข้อมูล**: ให้ผู้บริหารฝั่งธุรกิจเป็นผู้กำหนดระดับความลับและอนุมัติสิทธิ์\n- **ทบทวนสิทธิ์ที่มีอยู่**: ตัดสิทธิ์ที่ไม่จำเป็น โดยเริ่มจากกลุ่มที่เปิดให้ทุกคนในองค์กรอ่านได้\n- **ตรวจกุญแจ**: รู้ว่าใครใช้กุญแจของข้อมูลชุดนี้ได้ และมีการเปลี่ยนกุญแจหรือไม่\n- **เปิดบันทึกการเข้าถึงและทดลอง DLP แบบแจ้งเตือนก่อน**: ค่อยเพิ่มความเข้มเมื่อมั่นใจว่าไม่รบกวนงาน\n\nต้องการประเมินว่าองค์กรอยู่ตรงไหนของเส้นทางนี้ ใช้ [แบบประเมินของเรา](/assessment.html) ได้ ส่วนภาพรวมสถาปัตยกรรมอยู่ใน [Zero Trust Architecture: องค์ประกอบและแผนงาน](post:zero-trust-architecture-guide)",
+      "body_en": "Data-centric Zero Trust (never trust automatically, always verify) means putting controls on the data itself, not only on the network fence around it. Each data set carries a sensitivity label, gets least-privilege access, is encrypted, and has a record of who opened it (the standards information in this article is as of December 2026). This article explains how these parts work together and how an organization can start with its 3-5 most critical data sets.\n\n## Why look at the data itself\n\nNIST SP 800-207 (the US Zero Trust architecture standard, published in August 2020) states that network location or asset ownership alone should not grant trust. If an attacker gets inside the network, data protected only by the network fence could be read. CISA (the US cybersecurity agency) therefore makes data one of the five pillars of its Zero Trust Maturity Model, version 2.0, April 2023, which is the latest version we found as of December 2026. The other four pillars are identity, devices, networks, and applications and workloads (a workload is a system or job running on a server or in the cloud). The data pillar breaks into the sub-functions listed below, which Microsoft Learn documentation summarizes by quoting CISA's descriptions.\n\n- **Data inventory**: know what data exists and where\n- **Data categorization**: define sensitivity labels\n- **Data availability**: data is reachable when needed, for example with off-site backups\n- **Data access**: who may read or change it\n- **Data encryption**: protect data at rest, in transit and in use\n- **Visibility and analytics**: record and review access\n- **Automation and orchestration**: let tools enforce policy instead of manual work\n- **Governance**: overseeing data through policy across the data's lifecycle\n\n## Sensitivity labels and least privilege\n\nA classification label is metadata attached to a file or database, such as public, internal, confidential, or secret. The label is the starting point because other policies can refer to it, for example a file labeled \"secret\" opens only for named groups. How to set levels and apply labels is covered in [Data Classification: A Practical How-to Guide](post:data-classification-how-to), so this article does not repeat it.\n\nFor the data access function, CISA describes progress in three stages. The initial stage begins automated access control systems with some elements of least privilege (access only to what the job needs) mixed in. The advanced stage combines several factors, such as identity, device risk, application and data category, with time limits where suitable. The optimal stage grants access only when needed and only as much as the task requires (just-in-time and just-enough) and reviews permissions continuously.\n\n## Encryption and key control\n\nEncryption makes a leaked file unreadable, but the real effect depends on who holds the key (a secret value that locks and unlocks data). CISA describes the initial stage as follows: encrypt all data in transit, encrypt data at rest or in use where feasible, and start defining key management policy. The advanced stage requires that keys are not hard-coded in program code and are rotated regularly. The optimal stage applies least privilege to key access as well. Our view: if people who should not read the data can still use the key, encryption adds little protection. KMS (key management service) and HSM (hardware security module) are covered in [Encryption Key Management: KMS, HSM and BYOK](post:encryption-key-management-kms-hsm-byok)\n\n## DLP and access logging\n\nDLP (data loss prevention) can use sensitivity labels as a condition, for example blocking a \"confidential\" file from being sent outside. Setup details are in [What Is DLP?](post:dlp-data-loss-prevention). Access logs should record who opened a critical data set, when, and from which device, so unusual access can be detected and investigated later. Guidance on what to keep and for how long is in [Log Management: What to Log and How Long to Keep It](post:log-management-what-to-log-how-long). The result is not blanket denial, but access allowed by policy with evidence to look back on.\n\n## Where to start\n\n- **Pick 3-5 critical data sets**: for example customer data, staff records, financial data, source code and key contracts. No need to classify the whole organization yet\n- **Name a data owner**: a business executive decides the sensitivity level and approves access\n- **Review existing permissions**: remove unneeded access, starting with groups open to everyone in the organization\n- **Check the keys**: know who can use the keys for these data sets and whether keys are rotated\n- **Turn on access logging and trial DLP in warn mode first**: raise strictness only once it does not disrupt work\n\nTo judge where your organization stands on this path, use [our assessment](/assessment.html). For the wider architecture, see [Zero Trust Architecture: Components and Roadmap](post:zero-trust-architecture-guide)",
+      "infographics": [
+        {
+          "type": "hub",
+          "title_th": "เสาข้อมูลของ Zero Trust: มาตรการที่ติดไปกับข้อมูล",
+          "title_en": "The Zero Trust data pillar: controls that travel with the data",
+          "center_th": "ข้อมูลสำคัญ",
+          "center_en": "Critical data",
+          "center_note_th": "ป้องกันที่ตัวข้อมูล ไม่ใช่แค่ที่เครือข่าย",
+          "center_note_en": "protect the data, not just the network",
+          "items": [
+            {
+              "label_th": "ป้ายชั้นความลับ",
+              "label_en": "Sensitivity label",
+              "detail_th": "บอกว่าข้อมูลลับระดับใด",
+              "detail_en": "says how sensitive it is"
+            },
+            {
+              "label_th": "สิทธิ์เท่าที่จำเป็น",
+              "label_en": "Least privilege",
+              "detail_th": "เปิดได้เฉพาะกลุ่มที่ต้องใช้งาน",
+              "detail_en": "only groups that need it"
+            },
+            {
+              "label_th": "เข้ารหัสและคุมกุญแจ",
+              "label_en": "Encryption and keys",
+              "detail_th": "ไฟล์หลุดแล้วอ่านไม่ออก",
+              "detail_en": "a leaked file is unreadable"
+            },
+            {
+              "label_th": "DLP กันข้อมูลรั่ว",
+              "label_en": "DLP (data loss prevention)",
+              "detail_th": "บล็อกหรือเตือนก่อนข้อมูลออกนอกองค์กร",
+              "detail_en": "block or warn before data leaves"
+            },
+            {
+              "label_th": "บันทึกการเข้าถึง",
+              "label_en": "Access logging",
+              "detail_th": "รู้ว่าใครเปิดอะไร เมื่อไร",
+              "detail_en": "know who opened what, when"
+            }
+          ],
+          "afterBlock": 4
+        },
+        {
+          "type": "flow",
+          "title_th": "คำขอเปิดไฟล์ลับหนึ่งครั้ง",
+          "title_en": "One request to open a confidential file",
+          "items": [
+            {
+              "label_th": "ผู้ใช้ขอเปิดไฟล์",
+              "label_en": "User requests file",
+              "detail_th": "ผ่านแอปหรือโฟลเดอร์",
+              "detail_en": "via app or folder"
+            },
+            {
+              "label_th": "ตรวจตัวตนและอุปกรณ์",
+              "label_en": "Check identity, device",
+              "detail_th": "ตามนโยบาย",
+              "detail_en": "per policy"
+            },
+            {
+              "label_th": "อ่านป้ายของไฟล์",
+              "label_en": "Read the file label",
+              "detail_th": "เช่น ลับมาก",
+              "detail_en": "e.g. secret"
+            },
+            {
+              "label_th": "ตัดสินใจ",
+              "label_en": "Decide",
+              "detail_th": "อนุญาตหรือปฏิเสธ",
+              "detail_en": "allow or deny"
+            },
+            {
+              "label_th": "บันทึกผล",
+              "label_en": "Log the outcome",
+              "detail_th": "ไว้สอบย้อนหลัง",
+              "detail_en": "for later review"
+            }
+          ],
+          "afterBlock": 7
+        },
+        {
+          "type": "steps",
+          "title_th": "เริ่มจากข้อมูลสำคัญ 3-5 ชุด",
+          "title_en": "Start with 3-5 critical data sets",
+          "items": [
+            {
+              "label_th": "เลือกชุดข้อมูล",
+              "label_en": "Pick the data sets",
+              "detail_th": "ที่เสียหายมากที่สุดหากรั่ว",
+              "detail_en": "those that would hurt most if leaked"
+            },
+            {
+              "label_th": "ตั้งเจ้าของและป้าย",
+              "label_en": "Set owner and label",
+              "detail_th": "เจ้าของฝั่งธุรกิจกำหนดระดับ",
+              "detail_en": "a business owner sets the level"
+            },
+            {
+              "label_th": "ตัดสิทธิ์ส่วนเกิน",
+              "label_en": "Trim excess access",
+              "detail_th": "เริ่มจากกลุ่มที่เปิดให้ทุกคน",
+              "detail_en": "start with open-to-all groups"
+            },
+            {
+              "label_th": "คุมกุญแจ",
+              "label_en": "Control the keys",
+              "detail_th": "จำกัดผู้ใช้กุญแจและเปลี่ยนเป็นระยะ",
+              "detail_en": "limit key users and rotate"
+            },
+            {
+              "label_th": "เปิดบันทึกและ DLP",
+              "label_en": "Turn on logs and DLP",
+              "detail_th": "เริ่มแบบแจ้งเตือนก่อน",
+              "detail_en": "start in warn mode"
+            }
+          ],
+          "afterBlock": 13
+        }
+      ],
+      "date": "2026-12-11",
+      "publish_at": "2026-12-11T18:00:00+07:00"
+    },
+    {
+      "slug": "zero-trust-applications-apis-workloads",
+      "tags": [
+        "Zero Trust",
+        "API Security",
+        "mTLS",
+        "Workload Identity",
+        "Non-Human Identity"
+      ],
+      "title_th": "Zero Trust สำหรับแอป API และเวิร์กโหลด: ไม่ใช่แค่ผู้ใช้ที่ต้องพิสูจน์ตัวตน",
+      "title_en": "Zero Trust for Applications, APIs and Workloads: Not Only Users Must Prove Who They Are",
+      "summary_th": "Zero Trust ไม่ได้ครอบคลุมแค่ผู้ใช้ โปรแกรมที่เรียกกันเองก็ต้องมีตัวตน ใช้ mTLS (ยืนยันตัวกันสองฝั่ง) และข้อมูลรับรองอายุสั้น และถูกจำกัดสิทธิ์ตามนโยบาย",
+      "summary_en": "Zero trust is not only about users. Programs that call each other also need identities, mTLS (verifying each other on both sides) and short-lived credentials, and their permissions are limited by policy.",
+      "body_th": "Zero Trust (แนวคิดที่ไม่เชื่อใจใครโดยอัตโนมัติ ต้องตรวจสอบทุกครั้ง) มักถูกเล่าผ่านผู้ใช้และอุปกรณ์ แต่ฝั่งที่เงียบกว่าคือโปรแกรมที่คุยกันเอง เวิร์กโหลด (workload คือโปรแกรมหรือบริการที่กำลังรันอยู่ เช่น container คือโปรแกรมที่แพ็กมารันแยกกัน หรือ virtual machine คือเครื่องจำลอง) เรียก API (ช่องทางให้โปรแกรมหนึ่งขอข้อมูลจากอีกโปรแกรม) ของกันและกันตลอดเวลา บทความนี้อธิบายว่าจะให้โปรแกรมพิสูจน์ตัวตนและถูกจำกัดสิทธิ์ได้อย่างไร พร้อมจุดเริ่มต้นที่ทำได้จริง 5 ข้อ มาตรฐานและเอกสารที่อ้างถึงเป็นข้อมูล ณ ธันวาคม 2026\n\n## ทำไมตรวจแค่ผู้ใช้ยังไม่พอ\n\nระบบที่ตรวจผู้ใช้เข้มงวด แต่ปล่อยให้บริการภายในเชื่อกันเองเพราะมาจาก IP address (หมายเลขที่ระบุเครื่องในเครือข่าย) ภายในองค์กร ก็ยังมีช่องโหว่ ผู้โจมตีที่เข้าเครื่องหนึ่งเครื่องได้ จะลองเรียกบริการอื่นต่อทันที ถ้าบริการปลายทางเชื่อทุกคำขอจากเครือข่ายภายใน การโจมตีก็ลุกลามได้ง่าย NIST SP 800-207A (เอกสารของ NIST ฉบับเดือนกันยายน 2023 ว่าด้วย Zero Trust สำหรับแอปแบบ cloud-native คือแอปที่สร้างมาให้รันบน cloud) เสนอให้ย้ายการคุมสิทธิ์จาก IP และขอบเขตเครือข่ายมาที่ตัวตนของแอปและบริการ วิธีทำคือกำหนดนโยบายระดับแอป แล้วบังคับใช้ผ่าน API gateway (จุดรับคำขอ API ก่อนถึงบริการ) และ sidecar proxy (โปรแกรมช่วยที่รันคู่กับบริการและคุมการสื่อสารแทน)\n\n## ตัวตนของบริการและ mTLS\n\nตัวตนของบริการ (service identity) คือสิ่งที่ระบุว่า \"โปรแกรมนี้คือบริการอะไร\" โดยไม่ผูกกับตำแหน่งในเครือข่าย mTLS (การเข้ารหัสการสื่อสารแบบสองทาง ที่ทั้งสองฝั่งต้องแสดง certificate หรือใบรับรองดิจิทัลยืนยันตัวเองต่อกัน) ใช้ตัวตนนี้ ผู้เรียกจึงรู้ว่ากำลังคุยกับบริการจริง และปลายทางรู้ว่าใครเรียกมา ตัวอย่างหนึ่งคือ SPIFFE (มาตรฐานเปิดสำหรับระบุตัวตนของซอฟต์แวร์) เอกสารของ SPIFFE ระบุว่าตัวตนของ workload อยู่ในรูป SVID (เอกสารยืนยันตัวตนอายุสั้น) ที่ออกเป็น X.509 certificate หรือ JWT (token รูปแบบหนึ่งที่มีลายเซ็นกำกับ) นอกจากนี้ SVID ต้องหมุนเปลี่ยนเป็นระยะ นี่เป็นเพียงตัวอย่าง ไม่ใช่การแนะนำผลิตภัณฑ์ ผู้ให้บริการ cloud และ service mesh (ชั้นโครงสร้างที่จัดการการสื่อสารระหว่างบริการ) ก็มีกลไกที่คล้ายกัน\n\n## ข้อมูลรับรองอายุสั้นและการอนุญาตระดับ API\n\nข้อมูลรับรองการเข้าใช้ (credential) ของโปรแกรมควรอายุสั้นและออกให้อัตโนมัติ เพราะถ้ารั่วก็ใช้ได้ไม่นาน RFC 9700 (เอกสารมาตรฐานอินเทอร์เน็ต ว่าด้วยแนวปฏิบัติความปลอดภัยของ OAuth 2.0 ซึ่งเป็นมาตรฐานให้แอปขอสิทธิ์เข้าถึงข้อมูล ฉบับเดือนมกราคม 2025) แนะนำให้ผูก access token (ข้อมูลที่แทนสิทธิ์หลังยืนยันตัวตนแล้ว) เข้ากับผู้ถือ เช่นด้วย mTLS ตาม RFC 8705 หรือ DPoP (วิธีให้ผู้ถือ token พิสูจน์ว่าเป็นเจ้าของจริง) ตาม RFC 9449 เพื่อให้ token ที่ถูกขโมยไปนำไปใช้ต่อได้ยากขึ้น และแนะนำให้จำกัด token ให้ใช้ได้กับบริการปลายทางเฉพาะแห่ง เรื่องบัญชีบริการที่ถูกลืมและ key ที่ฝังในโค้ดอ่านต่อได้ใน [บัญชีบริการและ Non-Human Identity](post:non-human-identity-service-accounts)\n\nการพิสูจน์ตัวตนไม่เท่ากับการอนุญาต API แต่ละตัวต้องตรวจเองทุกคำขอว่าผู้เรียกมีสิทธิ์กับข้อมูลชิ้นนั้นและฟังก์ชันนั้นหรือไม่ OWASP API Security Top 10 ฉบับ 2023 ระบุความเสี่ยงที่เกี่ยวข้องโดยตรงไว้สองข้อ คือ API1:2023 Broken Object Level Authorization (ไม่ตรวจสิทธิ์รายระเบียน ทำให้เปลี่ยนเลขใน request แล้วเห็นข้อมูลคนอื่น) และ API5:2023 Broken Function Level Authorization (ไม่ตรวจว่าผู้เรียกใช้ฟังก์ชันนั้นได้หรือไม่) รายละเอียดครบสิบข้ออยู่ใน [API Security และ OWASP API Top 10](post:api-security-owasp-api-top-10)\n\n## นโยบายระหว่างบริการ\n\nนโยบายระหว่างบริการ (service-to-service policy) คือกติกาที่ระบุว่าบริการใดเรียกบริการใดได้ ด้วยวิธีใด ตั้งค่าเริ่มต้นเป็นปฏิเสธ แล้วเปิดเฉพาะเส้นทางที่ธุรกิจต้องใช้ ตัวอย่างเช่น บริการหน้าเว็บเรียกบริการสั่งซื้อได้ แต่เรียกฐานข้อมูลลูกค้าโดยตรงไม่ได้ แนวคิดคล้ายการแบ่งส่วนเครือข่ายใน [Network Segmentation](post:network-segmentation-how-to) แต่ผูกกับตัวตนของบริการ ไม่ผูกกับ IP ส่วนการตัดสินและบังคับใช้นโยบายเป็นไปตามโครงสร้างที่อธิบายไว้ใน [จุดตัดสินใจและจุดบังคับใช้นโยบายตาม NIST SP 800-207](post:zero-trust-policy-decision-enforcement)\n\nความเห็นของเรา: ควรบันทึก log ทุกคำขอระหว่างบริการว่าใครเรียกใคร และผลคือยอมหรือปฏิเสธ log นี้ทำให้เห็นเส้นทางที่ไม่ควรมีก่อนผู้โจมตีจะใช้ และช่วยให้ปรับนโยบายให้แคบลงได้อย่างมั่นใจ\n\n## เริ่มต้นอย่างไร\n\n- **ทำบัญชีรายการแอปและ API**: ระบุว่ามีบริการอะไร ใครเป็นเจ้าของ และเรียกกันอย่างไร NSA (หน่วยงานความมั่นคงของสหรัฐ) ระบุในเอกสารปี 2024 ว่าด้วยด้านแอปพลิเคชันและ workload ของ Zero Trust ว่าบัญชีรายการเป็นก้าวแรก\n- **ทดลอง mTLS หนึ่งเส้นทาง**: เลือกสองบริการสำคัญ เปิด mTLS ระหว่างกันก่อน แล้วค่อยขยาย\n- **เปลี่ยน key ถาวรหนึ่งชุดเป็นข้อมูลรับรองอายุสั้น**: เช่น ใช้ตัวตนที่แพลตฟอร์มออกให้แทน key ที่เก็บในไฟล์\n- **ตรวจสิทธิ์ที่ฝั่งเซิร์ฟเวอร์ทุกคำขอ**: ทดสอบว่าเปลี่ยน ID ในคำขอแล้วเห็นข้อมูลคนอื่นหรือไม่\n- **ตั้งนโยบายเริ่มต้นเป็นปฏิเสธ**: เริ่มจากโหมดบันทึกอย่างเดียว ดูผลสักระยะ แล้วจึงบังคับใช้\n\nถ้ายังไม่แน่ใจว่าองค์กรอยู่ตรงไหน ลองใช้ [แบบประเมินตนเอง](/assessment.html) เพื่อเลือกสองถึงสามข้อที่ทำก่อน และดูภาพรวมสถาปัตยกรรมได้ใน [Zero Trust Architecture](post:zero-trust-architecture-guide)",
+      "body_en": "Zero Trust (the idea of trusting nothing automatically and verifying every time) is usually told through users and devices, but the quieter side is programs talking to each other. Workloads (running programs or services, such as containers, which are programs packaged to run in isolation, or virtual machines, which are simulated computers) call each other's APIs (the channel one program uses to ask another for data) all the time. This article explains how to make programs prove who they are and be limited in what they can do, with five practical starting points. The standards and documents cited reflect information as of December 2026.\n\n## Why checking only users is not enough\n\nA system that checks users strictly but lets internal services trust each other because the request comes from an internal IP address still has a gap. An attacker who gets into one machine will try calling other services next. If the target service trusts every request from the internal network, the attack spreads easily. NIST SP 800-207A (NIST's September 2023 publication on zero trust for cloud-native applications, meaning applications built to run in the cloud) proposes moving access control from IP addresses and network perimeters to the identity of applications and services. The method is to define application-level policies and enforce them through an API gateway (the entry point that receives API requests before they reach a service) and sidecar proxies (helper programs that run beside a service and control its communication).\n\n## Service identity and mTLS\n\nA service identity is what states \"this program is this service\" without depending on where it sits in the network. mTLS (mutual TLS, encrypted communication in which both sides show a certificate, a digital credential, to prove who they are) uses that identity, so the caller knows it is talking to the real service and the target knows who is calling. One example is SPIFFE (an open standard for identifying software). SPIFFE's documentation says a workload's identity takes the form of an SVID (a short-lived identity document) issued as an X.509 certificate or a JWT (a signed token format). In addition, an SVID must be rotated regularly. This is only an example, not a product recommendation. Cloud providers and service meshes (an infrastructure layer that manages communication between services) offer similar mechanisms.\n\n## Short-lived credentials and API-level authorization\n\nA program's credentials should be short-lived and issued automatically, so a leaked one works only briefly. RFC 9700 (an Internet standards document on security best current practice for OAuth 2.0, the standard that lets an app request access to data, January 2025 edition) recommends binding an access token (data that represents permission after authentication) to its holder, for example with mTLS under RFC 8705 or DPoP (a way for the token holder to prove genuine ownership) under RFC 9449, so a stolen token is harder to reuse, and restricting a token to one specific target service. For forgotten service accounts and keys embedded in code, continue with [Service Accounts and Non-Human Identity](post:non-human-identity-service-accounts).\n\nProving identity is not the same as being authorized. Every API must check, on every request, whether the caller may use that piece of data and that function. The OWASP API Security Top 10 (2023 edition) lists two directly relevant risks: API1:2023 Broken Object Level Authorization (no per-record check, so changing a number in a request shows someone else's data) and API5:2023 Broken Function Level Authorization (no check on whether the caller may use that function). All ten are covered in [API Security and the OWASP API Top 10](post:api-security-owasp-api-top-10).\n\n## Service-to-service policy\n\nA service-to-service policy is a rule stating which service may call which service, and how. Set the default to deny, then open only the paths the business needs. For example, the web front end may call the ordering service but may not call the customer database directly. The idea resembles the network division in [Network Segmentation](post:network-segmentation-how-to), but it is tied to service identity rather than IP address. How decisions are made and enforced follows the structure described in [Policy Decision and Enforcement Points in NIST SP 800-207](post:zero-trust-policy-decision-enforcement).\n\nOur opinion: log every request between services, showing who called whom and whether it was allowed or denied. The log reveals paths that should not exist before an attacker uses them, and lets you narrow the policy with confidence.\n\n## Where to start\n\n- **Inventory apps and APIs**: record which services exist, who owns them, and how they call each other. The NSA (the US national security agency) states in its 2024 guidance on the application and workload side of Zero Trust that inventory is the first step\n- **Pilot mTLS on one path**: pick two important services and enable mTLS between them first, then expand\n- **Replace one permanent key with a short-lived credential**: for example, use an identity issued by the platform instead of a key stored in a file\n- **Check authorization on the server for every request**: test whether changing an ID in a request shows someone else's data\n- **Set the default policy to deny**: start in log-only mode, watch the results for a while, then enforce\n\nIf you are unsure where your organization stands, use the [self-assessment](/assessment.html) to pick two or three items to do first, and see the architecture overview in [Zero Trust Architecture](post:zero-trust-architecture-guide).",
+      "infographics": [
+        {
+          "type": "flow",
+          "afterBlock": 5,
+          "title_th": "คำขอระหว่างบริการผ่านการตรวจอย่างไร",
+          "title_en": "How a service-to-service request is checked",
+          "items": [
+            {
+              "label_th": "บริการ A เรียก",
+              "label_en": "Service A calls",
+              "detail_th": "แสดง certificate ของตน",
+              "detail_en": "presents its certificate"
+            },
+            {
+              "label_th": "mTLS",
+              "label_en": "mTLS",
+              "detail_th": "สองฝั่งยืนยันตัวกัน",
+              "detail_en": "both sides verify each other"
+            },
+            {
+              "label_th": "ตรวจนโยบาย",
+              "label_en": "Policy check",
+              "detail_th": "A เรียก B ได้หรือไม่",
+              "detail_en": "may A call B?"
+            },
+            {
+              "label_th": "ยอมรับคำขอ",
+              "label_en": "Request allowed",
+              "detail_th": "บันทึก log ทุกครั้ง",
+              "detail_en": "logged every time",
+              "tone": "ok"
+            }
+          ]
+        },
+        {
+          "type": "columns",
+          "afterBlock": 8,
+          "title_th": "เปรียบเทียบสองวิธีเชื่อใจบริการ",
+          "title_en": "Two ways to trust a service",
+          "label_a_th": "เชื่อตามตำแหน่งเครือข่าย",
+          "label_a_en": "Trust by network location",
+          "label_b_th": "เชื่อตามตัวตนและนโยบาย",
+          "label_b_en": "Trust by identity and policy",
+          "items": [
+            {
+              "side": "a",
+              "label_th": "ดูแค่ IP ต้นทาง",
+              "label_en": "Source IP only",
+              "detail_th": "เครื่องที่ถูกยึดก็ผ่านได้",
+              "detail_en": "a taken-over host passes"
+            },
+            {
+              "side": "a",
+              "label_th": "key ถาวรในไฟล์",
+              "label_en": "Permanent key in a file",
+              "detail_th": "รั่วแล้วใช้ได้นาน",
+              "detail_en": "leaks work for long"
+            },
+            {
+              "side": "a",
+              "label_th": "เครือข่ายภายในเชื่อกันหมด",
+              "label_en": "Internal network trusts all",
+              "detail_th": "การโจมตีลุกลามง่าย",
+              "detail_en": "attacks spread easily",
+              "tone": "danger"
+            },
+            {
+              "side": "b",
+              "label_th": "ตัวตนของบริการ + mTLS",
+              "label_en": "Service identity + mTLS",
+              "detail_th": "รู้ว่าใครเรียกมา",
+              "detail_en": "know who is calling"
+            },
+            {
+              "side": "b",
+              "label_th": "ข้อมูลรับรองอายุสั้น",
+              "label_en": "Short-lived credentials",
+              "detail_th": "หมุนเปลี่ยนอัตโนมัติ",
+              "detail_en": "rotated automatically"
+            },
+            {
+              "side": "b",
+              "label_th": "ปฏิเสธเป็นค่าเริ่มต้น",
+              "label_en": "Default deny",
+              "detail_th": "เปิดเฉพาะเส้นทางที่จำเป็น",
+              "detail_en": "only needed paths open"
+            }
+          ]
+        },
+        {
+          "type": "hub",
+          "afterBlock": 11,
+          "title_th": "ชั้นควบคุมของแอปและเวิร์กโหลด",
+          "title_en": "Control layers for apps and workloads",
+          "center_th": "เวิร์กโหลด",
+          "center_en": "Workload",
+          "center_note_th": "ทุกชั้นทำงานร่วมกัน",
+          "center_note_en": "layers work together",
+          "items": [
+            {
+              "label_th": "ตัวตนของบริการ",
+              "label_en": "Service identity",
+              "detail_th": "ระบุว่าโปรแกรมคือใคร",
+              "detail_en": "who the program is"
+            },
+            {
+              "label_th": "mTLS",
+              "label_en": "mTLS",
+              "detail_th": "เข้ารหัสและยืนยันสองฝั่ง",
+              "detail_en": "encrypt, verify both sides"
+            },
+            {
+              "label_th": "ข้อมูลรับรองอายุสั้น",
+              "label_en": "Short-lived credentials",
+              "detail_th": "รั่วแล้วใช้ได้ไม่นาน",
+              "detail_en": "leaks expire quickly"
+            },
+            {
+              "label_th": "การอนุญาตระดับ API",
+              "label_en": "API authorization",
+              "detail_th": "ตรวจสิทธิ์ทุกคำขอ",
+              "detail_en": "check every request"
+            },
+            {
+              "label_th": "นโยบายระหว่างบริการ",
+              "label_en": "Service policy",
+              "detail_th": "ใครเรียกใครได้",
+              "detail_en": "who may call whom"
+            }
+          ]
+        }
+      ],
+      "date": "2026-12-12",
+      "publish_at": "2026-12-12T08:00:00+07:00"
+    },
+    {
+      "slug": "zero-trust-policy-decision-enforcement",
+      "tags": [
+        "Zero Trust",
+        "NIST SP 800-207",
+        "Policy Engine",
+        "ZTNA"
+      ],
+      "title_th": "เบื้องหลัง Zero Trust: จุดตัดสินใจและจุดบังคับใช้นโยบายตาม NIST SP 800-207",
+      "title_en": "Behind Zero Trust: Policy Decision and Enforcement Points in NIST SP 800-207",
+      "summary_th": "Zero Trust แยก \"ผู้ตัดสินใจ\" (PE และ PA) ออกจาก \"ผู้บังคับใช้\" (PEP) บทความนี้อธิบายหน้าที่ ข้อมูลที่ใช้ตัดสิน ตัวอย่างสมมติหนึ่งคำขอ และสี่รูปแบบการติดตั้งของ NIST",
+      "summary_en": "Zero Trust separates the deciders (PE and PA) from the enforcer (PEP). This article covers their roles, the inputs used to decide, one hypothetical worked request and NIST's four deployment variations.",
+      "body_th": "Zero Trust (แนวคิดที่ไม่เชื่อใจใครโดยอัตโนมัติ ต้องตรวจสอบทุกครั้ง) ฟังดูเป็นนามธรรม แต่เบื้องหลังมีโครงสร้างที่ชัดเจน คือการแยก \"ผู้ตัดสินใจ\" ออกจาก \"ผู้บังคับใช้\" NIST SP 800-207 (มาตรฐานสถาปัตยกรรม Zero Trust ของสหรัฐ เผยแพร่ฉบับสมบูรณ์เมื่อสิงหาคม 2020) เรียกส่วนเหล่านี้ว่า logical component (ส่วนประกอบเชิงตรรกะ คือหน้าที่ ไม่จำเป็นต้องเป็นเครื่องหรือผลิตภัณฑ์แยกกัน) บทความนี้อธิบายว่าแต่ละส่วนทำอะไร รับข้อมูลจากไหน ตัดสินใจอย่างไร และติดตั้งได้กี่แบบ ข้อมูลทั้งหมดอ้างจากฉบับ August 2020 ซึ่ง NIST ยังแสดงสถานะเป็น Final ณ ธันวาคม 2026 ถ้าต้องการภาพรวมก่อน อ่าน [Zero Trust Architecture: องค์ประกอบและแผนเดินทาง](post:zero-trust-architecture-guide) หรือ [Zero Trust คืออะไร และควรเริ่มจากตรงไหน](post:what-is-zero-trust)\n\n## ส่วนประกอบหลักสามส่วน\n\n- **Policy Engine หรือ PE (ตัวตัดสินใจ)**: ตัดสินใจว่าจะอนุญาต ปฏิเสธ หรือเพิกถอนสิทธิ์การเข้าถึง โดยนำนโยบายขององค์กรและข้อมูลจากแหล่งอื่นมาคำนวณ NIST ระบุว่า PE บันทึกผลตัดสินใจไว้ด้วย\n- **Policy Administrator หรือ PA (ผู้ลงมือตามคำตัดสิน)**: เปิดหรือปิดเส้นทางสื่อสารระหว่างผู้ใช้กับทรัพยากรตามที่ PE ตัดสิน และออกข้อมูลยืนยันของเซสชันนั้น เช่น token (ข้อมูลที่แทนสิทธิ์ชั่วคราว) หรือ credential ชั่วคราว\n- **Policy Enforcement Point หรือ PEP (จุดบังคับใช้)**: อยู่หน้าทรัพยากร ทำหน้าที่เปิด เฝ้าดู และปิดการเชื่อมต่อ ตามคำสั่งของ PA PEP ไม่ตัดสินเอง\n\nPE กับ PA รวมกันเรียกว่า Policy Decision Point หรือ PDP (จุดตัดสินใจนโยบาย) NIST ระบุว่าผลิตภัณฑ์ในตลาดบางตัวรวม PE และ PA ไว้ในบริการเดียว ส่วนสื่อสารระหว่างกันผ่าน control plane (ช่องทางควบคุม) แยกจาก data plane (ช่องทางส่งข้อมูลแอปพลิเคชันจริง) การแยกนี้ทำให้เปลี่ยนคำตัดสินได้ทันที เช่น ตัดการเชื่อมต่อกลางคัน โดยไม่ต้องรอให้ผู้ใช้ออกจากระบบเอง\n\n## ข้อมูลที่ PE ใช้ตัดสินใจ\n\n- **ระบบจัดการตัวตน (ID management system)**: เก็บบัญชีผู้ใช้ บทบาท และสิทธิ์ เช่น LDAP (ไดเรกทอรีบัญชีผู้ใช้ขององค์กร)\n- **ข้อมูลสถานะอุปกรณ์ (CDM: Continuous Diagnostics and Mitigation)**: บอกว่าเครื่องที่ขอเข้าอัปเดตแพตช์ล่าสุดหรือไม่ และมีซอฟต์แวร์ที่ไม่อนุญาตหรือไม่\n- **ข้อมูลภัยคุกคาม (threat intelligence)**: ข้อมูลมัลแวร์และการโจมตีที่พบใหม่ จากผู้ให้บริการภายนอกหรือการสแกนภายใน\n- **log ของเครือข่ายและระบบ**: ให้ภาพการใช้งานจริงเกือบทันที ส่วน SIEM (ระบบรวบรวมและวิเคราะห์ log จากหลายแหล่ง) นำข้อมูลไปปรับนโยบายและเตือนการโจมตี\n- **นโยบายการเข้าถึงข้อมูล และข้อกำหนดด้านกฎระเบียบ**: กฎว่าใครควรเข้าถึงอะไร ที่ PE ใช้เป็นจุดเริ่มต้น อีกแหล่งหนึ่งคือ PKI (ระบบออกใบรับรองดิจิทัลให้อุปกรณ์และผู้ใช้) ที่ใช้พิสูจน์ตัวตนเครื่องและบริการ\n\n## วิธีคำนวณของ PE และตัวอย่างหนึ่งคำขอ\n\nวิธีที่ PE คำนวณเรียกว่า trust algorithm (ขั้นตอนคำนวณระดับความน่าเชื่อถือของคำขอ) NIST แบ่งวิธีคำนวณได้สองแกน แกนแรกคือ criteria-based (ผ่านเฉพาะเมื่อครบทุกเงื่อนไขที่กำหนดไว้สำหรับทรัพยากรนั้น) กับ score-based (รวมคะแนนจากทุกแหล่งตามน้ำหนักที่องค์กรตั้ง แล้วเทียบกับเกณฑ์ของทรัพยากร) ถ้าคะแนนไม่ถึงเกณฑ์ อาจถูกปฏิเสธหรือลดสิทธิ์ เช่น อ่านได้แต่แก้ไม่ได้ แกนที่สองคือ singular (ดูทีละคำขอ ประเมินเร็ว แต่พลาดผู้โจมตีที่ทำตัวเหมือนบัญชีปกติ) กับ contextual (ดูประวัติล่าสุดของผู้ใช้ด้วย จับพฤติกรรมผิดปกติได้ดีกว่า แต่ PE ต้องเก็บสถานะของทุกบัญชี) ตัวอย่างต่อไปนี้เป็นสถานการณ์สมมติของเรา เพื่อให้เห็นลำดับขั้นตอน ไม่ใช่กรณีจริง\n\n- **1. ขอเข้า**: พนักงานบัญชีเปิดแอปการเงินบนโน้ตบุ๊กขององค์กร ตัวแทน (agent) บนเครื่องส่งคำขอไปยัง PA\n- **2. รวบรวมข้อมูล**: PE ดึงบทบาทของพนักงานจากระบบจัดการตัวตน สถานะแพตช์ของเครื่องจากข้อมูลอุปกรณ์ และข้อมูลภัยคุกคามล่าสุด\n- **3. ตัดสิน**: PE ตรวจกับข้อกำหนดของแอปการเงิน เช่น ต้องใช้ MFA (การยืนยันตัวตนมากกว่าหนึ่งขั้น) และเครื่องต้องอัปเดตแล้ว ถ้าครบจึงอนุญาต PE บันทึกผล\n- **4. ลงมือ**: PA ตั้งค่าเส้นทางเข้ารหัสระหว่างเครื่องกับ gateway หน้าแอป และออกข้อมูลยืนยันเฉพาะเซสชันนี้\n- **5. บังคับใช้และประเมินซ้ำ**: PEP เปิดการเชื่อมต่อและเฝ้าดู ถ้าระหว่างใช้งานมีสัญญาณผิดปกติ หรือเซสชันหมดเวลา PA สั่ง PEP ตัดการเชื่อมต่อ\n\n## สี่รูปแบบการติดตั้งตาม NIST\n\n- **Device agent/gateway (ตัวแทนบนเครื่อง ร่วมกับ gateway หน้าทรัพยากร)**: เหมาะกับองค์กรที่จัดการอุปกรณ์ได้ดี และไม่เปิดให้ใช้เครื่องส่วนตัว (BYOD)\n- **Enclave-based (gateway ที่ขอบกลุ่มทรัพยากร)**: เหมาะกับระบบเก่าที่ติด gateway รายตัวไม่ได้ แต่ gateway ปกป้องทั้งกลุ่ม ไม่ใช่รายตัว และผู้ใช้อาจเห็นทรัพยากรที่ไม่มีสิทธิ์\n- **Resource portal-based (พอร์ทัลหน้าทรัพยากร)**: ไม่ต้องลงซอฟต์แวร์บนเครื่องผู้ใช้ จึงยืดหยุ่นกับ BYOD และคู่ค้า แต่เห็นสถานะเครื่องได้เฉพาะตอนเชื่อมต่อ และพอร์ทัลอาจถูกโจมตี DoS (ทำให้ระบบล่ม)\n- **Device application sandbox (การรันแอปที่ตรวจแล้วในกล่องแยกบนเครื่อง)**: ปกป้องแอปแม้เครื่องหลักถูกเจาะ แต่องค์กรต้องดูแลแอปในกล่องแยกทุกเครื่อง\n\nNIST ระบุว่าส่วนประกอบเป็นหน้าที่เชิงตรรกะ ระบบหนึ่งอาจทำหลายหน้าที่ และองค์กรเดียวใช้หลายรูปแบบพร้อมกันได้ ความเห็นของเรา: ไม่มีรูปแบบไหนดีที่สุด ให้เลือกตามความพร้อมด้านการจัดการอุปกรณ์และอายุของระบบ ผู้ให้บริการแต่ละรายใช้ชื่อเรียกต่างกัน จึงควรถามว่าผลิตภัณฑ์ทำหน้าที่ PE PA และ PEP ที่ส่วนไหน และ PE ใช้ข้อมูลอะไรบ้าง บทความ [ZTNA กับ VPN](post:ztna-vs-vpn) และ [Conditional Access](post:conditional-access-guide) แสดงตัวอย่างหน้าที่เหล่านี้ในผลิตภัณฑ์จริง ซึ่งเป็นเพียงตัวอย่าง ไม่ใช่การแนะนำให้ซื้อ\n\n## เริ่มต้นอย่างไร\n\n- **เขียนแผนที่หน้าที่**: ระบุว่าองค์กรมีอะไรทำหน้าที่ PE PA และ PEP อยู่แล้วบ้าง และขาดส่วนไหน\n- **ตรวจแหล่งข้อมูลที่ป้อนให้ PE**: ตัวตน สถานะอุปกรณ์ ภัยคุกคาม และ log ว่าครบและเชื่อถือได้หรือไม่\n- **เลือกแอปนำร่องหนึ่งตัว**: เขียนเงื่อนไขการเข้าถึงที่ตรวจได้ แล้วทดลองแบบ criteria-based ก่อน\n- **กำหนดเหตุให้ตัดเซสชัน**: เช่น หมดเวลา หรือพบสัญญาณผิดปกติ และทดสอบว่าตัดได้จริง\n- **ประเมินความพร้อมของคุณ**: เริ่มจาก [แบบประเมิน](/assessment.html)",
+      "body_en": "Zero Trust (an approach that never trusts anyone automatically and verifies every request) sounds abstract, but it rests on a clear structure: separating the decider from the enforcer. NIST SP 800-207 (the US Zero Trust architecture standard, published as final in August 2020) calls these parts logical components (functions, not necessarily separate machines or products). This article explains what each part does, where it gets its data, how it decides, and the ways it can be deployed. Everything here comes from the August 2020 edition, which NIST still lists as Final as of December 2026. For an overview first, read [Zero Trust Architecture: Components and Roadmap](post:zero-trust-architecture-guide) or [What Is Zero Trust, and Where Should You Start?](post:what-is-zero-trust)\n\n## The three core components\n\n- **Policy Engine (PE, the decider)**: decides whether to grant, deny or revoke access, using enterprise policy and inputs from other sources. NIST says the PE also logs its decision\n- **Policy Administrator (PA, the executor)**: opens or closes the communication path between user and resource as the PE decided, and issues the session's proof of access, such as a temporary token (data representing temporary permission) or credential\n- **Policy Enforcement Point (PEP, the enforcer)**: sits in front of the resource, and enables, monitors and ends the connection on the PA's command. The PEP does not decide\n\nThe PE and PA together are called the Policy Decision Point (PDP). NIST notes that some products on the market combine PE and PA in one service. The components talk over a control plane (a control channel), separate from the data plane (the channel carrying the real application traffic). This separation lets a decision change at once, for example cutting a connection mid-session, without waiting for the user to log out.\n\n## What the PE uses to decide\n\n- **ID management system**: holds accounts, roles and privileges, for example an LDAP directory (the organization's user directory)\n- **Device state data (CDM, Continuous Diagnostics and Mitigation)**: says whether the requesting machine is patched and whether it runs unapproved software\n- **Threat intelligence**: newly found malware and attacks, from outside providers or internal scans\n- **Network and system activity logs**: near real-time view of actual use; a SIEM (a system that collects and analyzes logs from many sources) uses them to refine policy and warn of attacks\n- **Data access policies and compliance rules**: the rules on who should reach what, which the PE uses as its starting point. Another source is PKI (a system issuing digital certificates to devices and users), used to prove machine and service identity\n\n## How the PE calculates, and one example request\n\nThe PE calculates with a trust algorithm (the procedure that scores how far a request can be trusted). NIST describes two axes of calculation. The first is criteria-based (pass only if every condition set for that resource is met) versus score-based (add up scores from every source using weights the organization sets, then compare with the resource's threshold). If the score is below the threshold, access may be denied or reduced, for example read but not write. The second is singular (judge each request alone: fast, but misses an attacker who behaves like a normal account) versus contextual (also consider the user's recent history: better at catching unusual behavior, but the PE must keep state for every account). The following example is our own hypothetical scenario to show the sequence, not a real case.\n\n- **1. Request**: an accountant opens the finance app on an organization laptop. The agent on the machine sends the request to the PA\n- **2. Gather data**: the PE pulls the user's role from ID management, the machine's patch state from device data, and the latest threat intelligence\n- **3. Decide**: the PE checks the finance app's requirements, such as MFA (verification in more than one step) and an up-to-date machine, and allows only if all are met. The PE logs the result\n- **4. Execute**: the PA sets up an encrypted path between the machine and the gateway in front of the app, and issues proof of access for this session only\n- **5. Enforce and re-evaluate**: the PEP opens the connection and watches it. If a warning sign appears during use, or the session times out, the PA tells the PEP to cut the connection\n\n## Four deployment variations in NIST\n\n- **Device agent/gateway (an agent on the machine plus a gateway in front of the resource)**: suits organizations that manage devices well and do not allow personal devices (BYOD)\n- **Enclave-based (a gateway at the edge of a group of resources)**: suits legacy systems that cannot take a per-resource gateway, but the gateway protects the whole group, not each resource, and users may see resources they have no right to use\n- **Resource portal-based (a portal in front of the resource)**: no software on user machines, so it is flexible for BYOD and partners, but it sees device state only while connected, and the portal can be hit by DoS (an attack that takes a system down)\n- **Device application sandboxing (vetted apps run in an isolated box on the machine)**: protects the app even if the host is compromised, but the organization must maintain the isolated apps on every machine\n\nNIST says the components are logical functions, one system may perform several, and one organization may use several variations at once. Our view: no variation is best. Choose by how well you manage devices and how old your systems are. Vendors use different names, so ask which part of the product performs PE, PA and PEP, and which data the PE uses. [ZTNA vs VPN](post:ztna-vs-vpn) and [Conditional Access](post:conditional-access-guide) show these functions in real products, as examples and not as recommendations to buy.\n\n## Where to start\n\n- **Draw a function map**: list what already acts as PE, PA and PEP, and what is missing\n- **Check the inputs to the PE**: identity, device state, threat data and logs, and whether they are complete and trustworthy\n- **Pick one pilot app**: write access conditions you can verify, and try criteria-based first\n- **Define session-cut triggers**: such as timeout or a warning sign, and test that cutting really works\n- **Assess your readiness**: start with the [assessment](/assessment.html)",
+      "infographics": [
+        {
+          "type": "hub",
+          "title_th": "PE รับข้อมูลจากแหล่งใดบ้าง",
+          "title_en": "What feeds the Policy Engine",
+          "center_th": "PE ตัวตัดสินใจ",
+          "center_en": "Policy Engine",
+          "center_note_th": "คำนวณระดับความน่าเชื่อถือของคำขอ",
+          "center_note_en": "scores how far a request can be trusted",
+          "items": [
+            {
+              "label_th": "ตัวตนและบทบาท",
+              "label_en": "Identity and role",
+              "detail_th": "จากระบบจัดการตัวตน",
+              "detail_en": "from ID management"
+            },
+            {
+              "label_th": "สถานะอุปกรณ์",
+              "label_en": "Device state",
+              "detail_th": "แพตช์และซอฟต์แวร์บนเครื่อง",
+              "detail_en": "patches and software on the device"
+            },
+            {
+              "label_th": "ข้อมูลภัยคุกคาม",
+              "label_en": "Threat intelligence",
+              "detail_th": "มัลแวร์และการโจมตีใหม่",
+              "detail_en": "new malware and attacks"
+            },
+            {
+              "label_th": "log และ SIEM",
+              "label_en": "Logs and SIEM",
+              "detail_th": "การใช้งานจริงเกือบทันที",
+              "detail_en": "near real-time activity"
+            },
+            {
+              "label_th": "นโยบายการเข้าถึง",
+              "label_en": "Access policy",
+              "detail_th": "ใครควรเข้าถึงอะไร",
+              "detail_en": "who should reach what"
+            }
+          ],
+          "afterBlock": 6
+        },
+        {
+          "type": "flow",
+          "title_th": "คำขอหนึ่งครั้งผ่าน PE PA PEP",
+          "title_en": "One request through PE, PA and PEP",
+          "items": [
+            {
+              "label_th": "ขอเข้า",
+              "label_en": "Request",
+              "detail_th": "agent ส่งคำขอถึง PA",
+              "detail_en": "agent sends request to PA"
+            },
+            {
+              "label_th": "PE ตัดสิน",
+              "label_en": "PE decides",
+              "detail_th": "ตรวจตัวตน เครื่อง ภัย",
+              "detail_en": "checks identity, device, threats"
+            },
+            {
+              "label_th": "PA ตั้งเส้นทาง",
+              "label_en": "PA sets path",
+              "detail_th": "ออกข้อมูลยืนยันเซสชัน",
+              "detail_en": "issues session credential"
+            },
+            {
+              "label_th": "PEP เปิดและเฝ้าดู",
+              "label_en": "PEP enforces",
+              "detail_th": "เปิดการเชื่อมต่อ",
+              "detail_en": "opens the connection"
+            },
+            {
+              "label_th": "ผิดปกติ ตัดทันที",
+              "label_en": "Cut on warning",
+              "detail_th": "PA สั่ง PEP ตัด",
+              "detail_en": "PA tells PEP to cut",
+              "tone": "danger"
+            }
+          ],
+          "afterBlock": 9
+        },
+        {
+          "type": "columns",
+          "title_th": "เปรียบเทียบสองรูปแบบการติดตั้ง",
+          "title_en": "Two deployment variations compared",
+          "label_a_th": "Device agent/gateway",
+          "label_a_en": "Device agent/gateway",
+          "label_b_th": "Resource portal",
+          "label_b_en": "Resource portal",
+          "items": [
+            {
+              "side": "a",
+              "label_th": "ต้องลง agent",
+              "label_en": "Agent required",
+              "detail_th": "ติดตั้งบนเครื่ององค์กร",
+              "detail_en": "installed on organization devices"
+            },
+            {
+              "side": "a",
+              "label_th": "เห็นสถานะเครื่อง",
+              "label_en": "See device state",
+              "detail_th": "เห็นต่อเนื่องผ่าน agent",
+              "detail_en": "continuous through the agent"
+            },
+            {
+              "side": "a",
+              "label_th": "เหมาะกับเครื่ององค์กร",
+              "label_en": "Managed devices",
+              "detail_th": "ไม่เปิด BYOD",
+              "detail_en": "no BYOD"
+            },
+            {
+              "side": "b",
+              "label_th": "ไม่ต้องลงซอฟต์แวร์",
+              "label_en": "No software needed",
+              "detail_th": "ผ่านพอร์ทัล แต่เสี่ยง DoS",
+              "detail_en": "through a portal, but exposed to DoS"
+            },
+            {
+              "side": "b",
+              "label_th": "เห็นเครื่องเฉพาะตอนเชื่อมต่อ",
+              "label_en": "See device when connected",
+              "detail_th": "นอกช่วงเชื่อมต่อไม่เห็นสถานะ",
+              "detail_en": "state not visible outside the connection"
+            },
+            {
+              "side": "b",
+              "label_th": "ยืดหยุ่นกับ BYOD และคู่ค้า",
+              "label_en": "Flexible for BYOD, partners",
+              "detail_th": "เครื่องส่วนตัวหรือของคู่ค้าก็ใช้ได้",
+              "detail_en": "personal or partner devices work"
+            }
+          ],
+          "afterBlock": 11
+        }
+      ],
+      "date": "2026-12-12",
+      "publish_at": "2026-12-12T18:00:00+07:00"
+    },
+    {
+      "slug": "zero-trust-maturity-model-metrics",
+      "tags": [
+        "Zero Trust",
+        "Maturity Model",
+        "CISA",
+        "Metrics",
+        "Assessment"
+      ],
+      "title_th": "วัดความก้าวหน้า Zero Trust: โมเดลความพร้อมของ CISA และตัวชี้วัดที่ใช้ได้จริง",
+      "title_en": "Measuring Zero Trust Progress: The CISA Maturity Model and Indicators That Work",
+      "summary_th": "โมเดลของ CISA เป็นแผนที่ ไม่ใช่คะแนนรวม องค์กรประเมินเป็นรายเสาด้วยหลักฐาน และติดตามตัวชี้วัดที่นับได้ 7 ตัว โดยเลี่ยงตัวเลขที่ดูดีแต่ไม่ลดความเสี่ยง",
+      "summary_en": "The CISA model is a map, not a score. Assess per pillar with evidence, track seven countable indicators, and avoid numbers that look good but do not reduce risk.",
+      "body_th": "Zero Trust (แนวคิดที่ไม่เชื่อใจใครโดยอัตโนมัติ ต้องตรวจสอบทุกครั้งที่ขอเข้าใช้) ไม่ใช่โครงการที่ทำจบในครั้งเดียว ผู้บริหารจึงถามเสมอว่าตอนนี้ไปถึงไหนแล้ว บทความนี้อธิบาย Zero Trust Maturity Model (โมเดลวัดระดับความพร้อมที่ CISA หน่วยงานด้านความมั่นคงไซเบอร์ของสหรัฐฯ จัดทำไว้) วิธีประเมินตัวเอง และตัวชี้วัด 7 ตัวที่องค์กรนับเองได้ โดยไม่ต้องซื้อเครื่องมือเพิ่ม\n\n## โมเดลของ CISA บอกอะไร\n\nตาม CISA ณ เดือนธันวาคม 2026 เวอร์ชันปัจจุบันที่เผยแพร่คือเวอร์ชัน 2.0 ซึ่งออกเมื่อวันที่ 11 เมษายน 2023 และมาแทนเวอร์ชันแรกที่ออกเมื่อเดือนกันยายน 2021 เราค้นหาแล้วไม่พบเวอร์ชันใหม่กว่านี้ แต่เปิดเว็บไซต์ zerotrust.cyber.gov ไม่ได้ จึงยังตัดความเป็นไปได้ว่ามีฉบับใหม่กว่านั้นออกไม่ได้ โมเดลแบ่งงานเป็น 5 เสา (pillar คือหมวดหลักของระบบ) คือ ตัวตน อุปกรณ์ เครือข่าย แอปและเวิร์กโหลด (ระบบที่กำลังทำงานอยู่ เช่น เซิร์ฟเวอร์และคอนเทนเนอร์) และข้อมูล โดยมีความสามารถที่ใช้ร่วมกันทุกเสาอีก 3 อย่าง คือ การมองเห็นและวิเคราะห์ ระบบอัตโนมัติ และธรรมาภิบาล (การกำกับดูแลและกำหนดกติกาขององค์กร) (ชื่อทั้งสามอย่างนี้มาจากบทสรุปของสำนักข่าว ไม่ได้ยืนยันจากหน้าเว็บของ CISA โดยตรง) ในแต่ละเสา CISA ยกตัวอย่างลักษณะของระบบไว้ 4 ระดับ จากแบบดั้งเดิมไปจนถึงระดับสูงสุด คือ Traditional, Initial, Advanced และ Optimal\n\nสิ่งที่ควรเข้าใจให้ตรงกันคือ โมเดลนี้เป็นแผนที่ ไม่ใช่ใบรับรอง และไม่มีคะแนนรวมให้ ตาม CISA โมเดลนี้เป็นแนวทางสำหรับหน่วยงานรัฐบาลกลางสหรัฐฯ และ CISA สนับสนุนให้ภาคเอกชนและหน่วยงานท้องถิ่นนำไปใช้เป็นจุดตั้งต้นได้ ดังนั้นองค์กรไทยใช้เป็นกรอบพูดคุยได้ แต่ไม่ต้องไล่ให้ครบทุกเสาที่ระดับ Optimal ความเห็นของเรา คือระดับที่เหมาะสมขึ้นกับความเสี่ยงของแต่ละระบบ ไม่จำเป็นต้องเท่ากันทุกเสา CISA ไม่ได้กำหนดแบบสอบถามประเมินตัวเองไว้ในหน้าเผยแพร่ ขั้นตอนในหัวข้อถัดไปจึงเป็นความเห็นของเรา\n\n## ประเมินตัวเองอย่างไร\n\n- **เลือกขอบเขตเล็กก่อน**: เลือกระบบสำคัญ 1 ถึง 3 ระบบ เช่น ระบบบัญชีหรือระบบลูกค้า แทนที่จะประเมินทั้งองค์กร\n- **ตอบทีละเสา**: ให้เจ้าของงานแต่ละด้านตอบว่าตอนนี้ทำอย่างไร เช่น ทีมตัวตนตอบเสาตัวตน ทีมเครือข่ายตอบเสาเครือข่าย แล้วจับเทียบกับ 4 ระดับ\n- **แนบหลักฐาน**: ทุกคำตอบต้องมีหลักฐานที่ตรวจซ้ำได้ เช่น รายงานจากระบบหรือ screenshot ของการตั้งค่า คำตอบที่ไม่มีหลักฐานให้นับเป็นระดับต่ำกว่า\n- **เลือกเป้าหมายเฉพาะจุด**: เลือกเสาที่ช่องว่างกับความเสี่ยงสูงสุด 2 เสา ตั้งเป้าขยับ 1 ระดับ และประเมินซ้ำทุก 6 ถึง 12 เดือน\n\n## ตัวชี้วัด 7 ตัวที่นับได้จริง\n\nตัวชี้วัดที่ดีต้องมีตัวตั้งกับตัวหารที่ชัด และดึงตัวเลขจากระบบที่มีอยู่แล้วได้ รายการต่อไปนี้เป็นข้อเสนอของเรา ไม่ได้มาจาก CISA และไม่มีตัวเลขเป้าหมายที่ถือว่าผ่าน องค์กรต้องตั้งเป้าเองตามความเสี่ยง\n\n- **MFA ที่ต้านฟิชชิง**: สัดส่วนบัญชีที่ใช้ MFA (การยืนยันตัวตนหลายปัจจัย) ชนิดที่ต้านการหลอกให้กรอกรหัส เช่น passkey (กุญแจดิจิทัลแทนรหัสผ่านที่ผูกกับเว็บไซต์จริง) ต่อบัญชีทั้งหมด แยกนับบัญชีผู้ดูแลระบบต่างหาก\n- **อุปกรณ์ที่ตรวจได้**: สัดส่วนอุปกรณ์ที่มีเจ้าของและถูกตรวจสถานะ เช่น อัปเดตแล้ว เข้ารหัสดิสก์แล้ว ก่อนอนุญาตให้เข้าระบบสำคัญ ต่ออุปกรณ์ที่เข้าระบบนั้นทั้งหมด\n- **แอปที่ผ่านศูนย์กลางตัวตน**: สัดส่วนแอปที่ใช้ SSO (login ครั้งเดียวผ่านศูนย์กลางตัวตน) และบังคับนโยบายเข้าถึงที่เดียว ต่อแอปทั้งหมดในทะเบียนแอปขององค์กร\n- **สิทธิ์ผู้ดูแลที่เปิดค้างไว้**: จำนวนบัญชีที่มีสิทธิ์สูงตลอดเวลา เทียบกับบัญชีที่ขอสิทธิ์เป็นช่วงเวลา ตัวเลขควรลดลงทุกไตรมาส\n- **บัญชีที่ไม่ใช่คนที่มีเจ้าของ**: สัดส่วน service account (บัญชีที่โปรแกรมใช้ login แทนคน) ที่มีเจ้าของระบุชื่อและมีรอบเปลี่ยนรหัสลับ\n- **เส้นทางเข้าระบบสำคัญ**: จำนวนเส้นทางเครือข่ายที่เปิดให้เข้าถึงระบบสำคัญ ตรวจจากกฎของ firewall (อุปกรณ์กรองการเข้าออกเครือข่าย) และการแบ่งส่วนเครือข่าย (segmentation คือแบ่งเครือข่ายเป็นโซนย่อยเพื่อจำกัดการลุกลาม) ตัวเลขควรลดลงเมื่อแบ่งส่วนแล้ว\n- **เวลาตรวจพบและกันออก**: เวลาเฉลี่ยตั้งแต่เริ่มมีบัญชีหรืออุปกรณ์ผิดปกติจนถูกตรวจพบ และจนถูกตัดสิทธิ์ ใช้การซ้อมสถานการณ์เป็นตัวทดสอบ ไม่ต้องรอเหตุการณ์จริง\n\nตัวชี้วัดเหล่านี้ผูกกับเสาของโมเดลโดยตรง สองตัวแรกอยู่ในเสาตัวตนและอุปกรณ์ ตัวที่สามถึงห้าอยู่ในเสาตัวตนและแอป ตัวที่หกอยู่ในเสาเครือข่าย ส่วนตัวที่เจ็ดอยู่ในความสามารถด้านการมองเห็นและวิเคราะห์ที่ใช้ร่วมทุกเสา ถ้าไม่มีทะเบียนสินทรัพย์ (รายการเครื่องและระบบทั้งหมดที่องค์กรมี) ที่เป็นปัจจุบัน ตัวหารของหลายตัวจะไม่น่าเชื่อถือ จึงควรแก้เรื่องนี้ก่อน\n\n## ตัวชี้วัดที่ควรระวัง\n\nตัวชี้วัดเชิงอวด (vanity metric คือตัวเลขที่ดูดีแต่ไม่บอกว่าความเสี่ยงลดลง) เจอได้บ่อยในรายงาน Zero Trust เช่น จำนวนเครื่องมือที่ซื้อ จำนวนนโยบายที่เขียน จำนวนการแจ้งเตือนที่ระบบตรวจจับ หรือ \"คะแนน Zero Trust\" ที่ผู้ขายคำนวณโดยไม่บอกวิธีคิด ตัวเลขเหล่านี้ขึ้นได้ง่ายโดยที่ผู้โจมตียังเคลื่อนที่ไปมาในเครือข่ายได้เหมือนเดิม ให้ถามเสมอว่าตัวเลขนี้เปลี่ยนแล้ว ผู้โจมตีทำอะไรยากขึ้นตรงไหน ถ้าตอบไม่ได้ อย่านำตัวเลขนั้นไปใส่ในรายงานผู้บริหาร\n\n## เริ่มต้นอย่างไร\n\n- อ่านภาพรวมใน [Zero Trust คืออะไร](post:what-is-zero-trust) และ [คู่มือสถาปัตยกรรม Zero Trust](post:zero-trust-architecture-guide) ก่อนประเมิน เพื่อให้ทุกทีมใช้ศัพท์เดียวกัน\n- เลือกระบบสำคัญ 1 ถึง 3 ระบบ แล้วประเมินตาม 5 เสาด้วยหลักฐานที่ตรวจซ้ำได้\n- เลือกตัวชี้วัดจาก 7 ตัวข้างต้นเพียง 3 ถึง 4 ตัวที่ดึงข้อมูลได้ทันที เช่น MFA และบัญชีที่ไม่ใช่คน (ดู [บัญชีที่ไม่ใช่คนและ service account](post:non-human-identity-service-accounts)) แล้ววัดค่าตั้งต้นไว้\n- ตรวจว่านโยบายเข้าถึงตามอุปกรณ์และความเสี่ยงทำงานจริงหรือไม่ ดู [คู่มือ Conditional Access](post:conditional-access-guide)\n- ทบทวนตัวเลขทุกไตรมาส และถ้าต้องการจุดเริ่มประเมินที่เป็นระบบ ลองใช้ [แบบประเมินของเรา](/assessment.html)",
+      "body_en": "Zero Trust (an approach that trusts nothing by default and verifies every access request) is not a one-off project, so executives keep asking where the organization stands. This article explains the Zero Trust Maturity Model (a model of readiness levels published by CISA, the US cybersecurity agency), how to assess yourself, and seven indicators an organization can count without buying more tools.\n\n## What the CISA model tells you\n\nAccording to CISA, as of December 2026 the current published version is Version 2.0, released on April 11, 2023, which replaced the first version from September 2021. We searched and found no newer version, but we could not open zerotrust.cyber.gov, so we cannot rule out a newer edition there. The model organizes work into 5 pillars (a pillar is a main category of the system): identity, devices, networks, applications and workloads (systems that are running, such as servers and containers), and data. Three capabilities are shared across all pillars: visibility and analytics, automation and orchestration, and governance (the organization's oversight and rule-setting) (these three names come from a news summary and were not confirmed on CISA's own web page). For each pillar, CISA gives examples of what systems look like at 4 stages, from traditional to the highest: Traditional, Initial, Advanced and Optimal.\n\nIt helps to be clear about what the model is: a map, not a certificate, and it gives no overall score. According to CISA it is guidance for US federal agencies, and CISA encourages the private sector and local governments to use it as a starting point. Thai organizations can use it as a discussion frame, but need not push every pillar to Optimal. Our opinion: the right level depends on the risk of each system and does not have to be equal across pillars. CISA's publication page gives no self-assessment questionnaire, so the steps in the next section are our opinion.\n\n## How to assess yourself\n\n- **Pick a small scope first**: choose 1 to 3 important systems, such as accounting or customer systems, instead of assessing the whole organization.\n- **Answer pillar by pillar**: ask each area owner how things work today, for example the identity team for the identity pillar and the network team for the network pillar, then compare against the 4 stages.\n- **Attach evidence**: every answer needs evidence someone else can re-check, such as a system report or a screenshot of the setting. Treat answers without evidence as the lower stage.\n- **Pick focused targets**: choose the 2 pillars with the biggest gap against risk, aim to move up 1 stage, and reassess every 6 to 12 months.\n\n## 7 indicators you can actually count\n\nA good indicator has a clear numerator and denominator and can be pulled from systems you already have. The list below is our proposal, not from CISA, and has no pass mark. The organization must set targets by its own risk.\n\n- **Phishing-resistant MFA**: the share of accounts using MFA (multi-factor authentication) that resists being tricked into typing a code, such as a passkey (a digital key bound to the real website, used instead of a password), out of all accounts, with administrator accounts counted separately.\n- **Verifiable devices**: the share of devices that have an owner and whose status is checked, such as updated and disk-encrypted, before they may reach important systems, out of all devices reaching that system.\n- **Apps behind central identity**: the share of apps using SSO (single sign-on through a central identity service) with access policy enforced in one place, out of all apps in the inventory.\n- **Standing admin rights**: the number of accounts with high privileges all the time, compared with accounts that request privileges for a limited time. The number should fall each quarter.\n- **Non-human accounts with owners**: the share of service accounts (accounts programs use to log in instead of people) that have a named owner and a secret-rotation schedule.\n- **Paths to critical systems**: the number of network paths that allow access to critical systems, checked from firewall rules (a firewall is a device that filters traffic in and out of the network) and network segmentation (splitting the network into smaller zones to limit spread). The number should fall once segmentation is in place.\n- **Time to detect and contain**: the average time from an abnormal account or device first appearing to being detected, and to having its access cut. Use exercises as the test, without waiting for a real incident.\n\nThese indicators map directly to the model's pillars. The first two sit in the identity and device pillars, the third to fifth in the identity and application pillars, the sixth in the network pillar, and the seventh in the visibility and analytics capability shared by all pillars. Without an up-to-date asset inventory (a list of all the machines and systems the organization has) the denominators of many indicators are unreliable, so fix that first.\n\n## Indicators to be careful with\n\nVanity metrics (numbers that look good but do not show that risk has fallen) are common in Zero Trust reports, for example the number of tools bought, the number of policies written, the number of alerts detected, or a \"Zero Trust score\" a vendor computes without explaining the method. These numbers rise easily while an attacker can still move around the network as before. Always ask: when this number changes, what becomes harder for the attacker? If you cannot answer, keep it out of the executive report.\n\n## Where to start\n\n- Read [What Is Zero Trust](post:what-is-zero-trust) and the [Zero Trust architecture guide](post:zero-trust-architecture-guide) before assessing, so every team uses the same vocabulary.\n- Pick 1 to 3 important systems and assess them across the 5 pillars with evidence that can be re-checked.\n- Choose only 3 to 4 of the 7 indicators whose data you can pull now, such as MFA and non-human accounts (see [non-human identities and service accounts](post:non-human-identity-service-accounts)), and record a baseline.\n- Check that access policy based on device and risk really works; see the [Conditional Access guide](post:conditional-access-guide).\n- Review the numbers every quarter, and for a structured starting point try [our assessment](/assessment.html).",
+      "infographics": [
+        {
+          "type": "hub",
+          "afterBlock": 4,
+          "title_th": "5 เสาในโมเดลของ CISA",
+          "title_en": "The 5 pillars in the CISA model",
+          "center_th": "ระดับความพร้อม",
+          "center_en": "Maturity stage",
+          "center_note_th": "4 ระดับต่อเสา: Traditional, Initial, Advanced, Optimal",
+          "center_note_en": "4 stages per pillar: Traditional, Initial, Advanced, Optimal",
+          "items": [
+            {
+              "label_th": "ตัวตน",
+              "label_en": "Identity",
+              "detail_th": "ผู้ใช้ บัญชี และการยืนยันตัวตน",
+              "detail_en": "users, accounts, authentication"
+            },
+            {
+              "label_th": "อุปกรณ์",
+              "label_en": "Devices",
+              "detail_th": "เครื่องและสถานะความปลอดภัย",
+              "detail_en": "machines and their security status"
+            },
+            {
+              "label_th": "เครือข่าย",
+              "label_en": "Networks",
+              "detail_th": "การแบ่งส่วนและการควบคุมทางเข้า",
+              "detail_en": "segmentation and access paths"
+            },
+            {
+              "label_th": "แอปและเวิร์กโหลด",
+              "label_en": "Applications and workloads",
+              "detail_th": "การเข้าถึงแอปและระบบที่ทำงานอยู่",
+              "detail_en": "access to apps and running systems"
+            },
+            {
+              "label_th": "ข้อมูล",
+              "label_en": "Data",
+              "detail_th": "จัดประเภทและป้องกันข้อมูล",
+              "detail_en": "classify and protect data"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "afterBlock": 6,
+          "title_th": "วิธีประเมินตัวเอง 4 ขั้น",
+          "title_en": "Self-assessment in 4 steps",
+          "items": [
+            {
+              "label_th": "เลือกขอบเขตเล็ก",
+              "label_en": "Small scope",
+              "detail_th": "ระบบสำคัญ 1 ถึง 3 ระบบ",
+              "detail_en": "1 to 3 important systems"
+            },
+            {
+              "label_th": "ตอบทีละเสา",
+              "label_en": "Answer per pillar",
+              "detail_th": "เจ้าของงานตอบ เทียบ 4 ระดับ",
+              "detail_en": "area owners answer against 4 stages"
+            },
+            {
+              "label_th": "แนบหลักฐาน",
+              "label_en": "Attach evidence",
+              "detail_th": "ไม่มีหลักฐาน นับระดับต่ำกว่า",
+              "detail_en": "no evidence, score the lower stage"
+            },
+            {
+              "label_th": "ตั้งเป้าและประเมินซ้ำ",
+              "label_en": "Target and repeat",
+              "detail_th": "ขยับ 1 ระดับใน 2 เสา ทุก 6 ถึง 12 เดือน",
+              "detail_en": "1 stage in 2 pillars, every 6 to 12 months"
+            }
+          ]
+        },
+        {
+          "type": "columns",
+          "afterBlock": 12,
+          "title_th": "ตัวเลขที่ควรใช้ กับตัวเลขที่ควรระวัง",
+          "title_en": "Numbers worth using versus numbers to be wary of",
+          "label_a_th": "ควรระวัง",
+          "label_a_en": "Be wary",
+          "label_b_th": "ควรใช้",
+          "label_b_en": "Worth using",
+          "items": [
+            {
+              "side": "a",
+              "label_th": "จำนวนเครื่องมือที่ซื้อ",
+              "label_en": "Tools bought",
+              "detail_th": "ไม่บอกว่าความเสี่ยงลดลง",
+              "detail_en": "does not show risk fell"
+            },
+            {
+              "side": "a",
+              "label_th": "จำนวนการแจ้งเตือน",
+              "label_en": "Alert count",
+              "detail_th": "ขึ้นได้ทั้งที่ดีและไม่ดี",
+              "detail_en": "can rise for good or bad reasons"
+            },
+            {
+              "side": "a",
+              "label_th": "คะแนนของผู้ขาย",
+              "label_en": "Vendor score",
+              "detail_th": "ไม่เปิดเผยวิธีคิด",
+              "detail_en": "method not disclosed"
+            },
+            {
+              "side": "b",
+              "label_th": "สัดส่วน MFA ที่ต้านฟิชชิง",
+              "label_en": "Phishing-resistant MFA share",
+              "detail_th": "มีตัวตั้ง ตัวหาร และหลักฐาน",
+              "detail_en": "clear numerator, denominator, evidence"
+            },
+            {
+              "side": "b",
+              "label_th": "เส้นทางเข้าระบบสำคัญ",
+              "label_en": "Paths to critical systems",
+              "detail_th": "นับจากกฎจริงและลดลงได้",
+              "detail_en": "counted from real rules; can fall"
+            },
+            {
+              "side": "b",
+              "label_th": "เวลาตรวจพบและตัดสิทธิ์",
+              "label_en": "Time to detect and contain",
+              "detail_th": "ทดสอบด้วยการซ้อม",
+              "detail_en": "tested through exercises"
+            }
+          ]
+        }
+      ],
+      "date": "2026-12-13",
+      "publish_at": "2026-12-13T08:00:00+07:00"
+    },
+    {
+      "slug": "zero-trust-cost-roi-vendor-claims",
+      "tags": [
+        "Zero Trust",
+        "ROI",
+        "RFP",
+        "Vendor Evaluation"
+      ],
+      "title_th": "Zero Trust คุ้มไหม: คิดต้นทุน และอ่านคำโฆษณาของผู้ขายอย่างระวัง",
+      "title_en": "Is Zero Trust Worth It: Counting the Cost and Reading Vendor Claims Carefully",
+      "summary_th": "Zero Trust มีต้นทุนมากกว่าค่าไลเซนส์ ควรคิดจุดคืนทุนด้วยตัวเลขที่ตรวจสอบได้ ตั้งคำถามกับคำโฆษณา และใส่คำถามเชิงเปรียบเทียบใน RFP",
+      "summary_en": "Zero Trust costs more than licences. Work out payback with checkable numbers, question marketing claims, and put comparison questions in your RFP.",
+      "body_th": "การคิดว่า Zero Trust (แนวคิดที่ไม่เชื่อใจใครโดยอัตโนมัติ ต้องตรวจสอบทุกครั้ง) คุ้มหรือไม่ ต้องรู้ก่อนว่าเงินไปอยู่ตรงไหนบ้าง และต้องไม่ซื้อด้วยคำโฆษณาเพียงอย่างเดียว บทความนี้แยกต้นทุนออกเป็นหมวด แสดงวิธีคิดจุดคืนทุนแบบไม่โอ้อวด ชี้คำโฆษณาของผู้ขายที่ควรถามต่อ และรวบรวมคำถามที่ใส่ใน RFP (เอกสารเชิญผู้ขายเสนอราคาและแนวทางแก้ปัญหา) ได้ทันที ภาพรวมของแนวคิดอ่านได้ใน [Zero Trust Architecture](post:zero-trust-architecture-guide)\n\n## ต้นทุนของ Zero Trust มาจากไหน\n\nค่าไลเซนส์ซอฟต์แวร์เป็นเพียงส่วนเดียว ตาม NIST SP 800-207 (เอกสารแนวทางของ NIST สถาบันมาตรฐานของสหรัฐฯ เผยแพร่สิงหาคม 2020 ข้อมูล ณ เดือนธันวาคม 2026) Zero Trust เป็นแนวทางออกแบบโครงสร้างระบบ ไม่ใช่ผลิตภัณฑ์ที่ซื้อแล้วจบ จึงมีต้นทุนหลายหมวดที่ใบเสนอราคามักไม่รวมไว้\n\n- **ไลเซนส์และอุปกรณ์**: ระบบตัวตน การควบคุมอุปกรณ์ การให้เข้าถึงทีละแอป และการแบ่งส่วนเครือข่าย (แบ่งเครือข่ายเป็นโซนย่อยเพื่อจำกัดการลุกลาม) ซึ่งมักซื้อแยกกันหลายราย\n- **การเชื่อมต่อระบบ (integration)**: ทำให้ระบบเดิมคุยกับระบบตัวตนและนโยบายใหม่ได้ ตามความเห็นของเรา มักกินเวลามากกว่าที่ประเมินไว้ โดยเฉพาะแอปรุ่นเก่า\n- **คนและเวลา**: ทีมที่ต้องออกแบบนโยบาย ดูแลกฎ และตอบการแจ้งเตือนต่อเนื่องทุกปี ไม่ใช่เพียงตอนติดตั้ง\n- **การเปลี่ยนแปลงฝั่งผู้ใช้**: อบรม ศูนย์ช่วยเหลือ และงานที่สะดุดช่วงแรกเมื่อเริ่มบังคับตรวจสอบ\n- **ต้นทุนที่ประหยัดได้**: ค่า VPN (ช่องทางเชื่อมต่อเข้าเครือข่ายองค์กรจากภายนอก) หรืออุปกรณ์เดิมที่ยกเลิกได้ ควรนำมาหักออก ไม่เช่นนั้นภาพจะเอนเอียง\n\n## คิดจุดคืนทุนอย่างตรงไปตรงมา\n\nตัวอย่างต่อไปนี้เป็นตัวเลขสมมุติ ไม่ใช่ข้อมูลจริงของใครและไม่ใช่ราคาตลาด สมมติโครงการระยะแรกมีต้นทุน 3.0 ล้านบาทต่อปี และยกเลิกของเดิมได้ 0.6 ล้านบาทต่อปี ต้นทุนสุทธิจึงเป็น 3.0 − 0.6 = 2.4 ล้านบาท องค์กรประเมินว่าเหตุการณ์ด้านความปลอดภัยที่ร้ายแรงมีโอกาสเกิด 10 เปอร์เซ็นต์ต่อปี ความเสียหายครั้งละ 40 ล้านบาท ความเสียหายคาดการณ์ต่อปี (โอกาสเกิดคูณความเสียหายต่อครั้ง) คือ 10 เปอร์เซ็นต์ × 40 ล้านบาท = 4.0 ล้านบาท ต้นทุนสุทธิหารด้วยความเสียหายคาดการณ์ได้ 2.4 ÷ 4.0 = 0.6 หรือ 60 เปอร์เซ็นต์ นั่นคือโครงการต้องลดความเสียหายคาดการณ์ลงอย่างน้อย 60 เปอร์เซ็นต์ จึงจะคุ้มทุนตามตัวเลขสมมุตินี้\n\nถ้าเห็นว่าลดได้ขนาดนั้นยาก ให้ลดขอบเขตลง เช่น เริ่มจากระบบที่ความเสียหายต่อครั้งสูงที่สุด ข้อควรระวังคือตัวเลขโอกาสเกิดและความเสียหายเป็นการประเมินของเราเองและคลาดเคลื่อนได้มาก ผลประโยชน์บางอย่าง เช่น ตรวจสอบย้อนหลังได้ง่ายขึ้น (audit trail) ก็นับเป็นเงินยาก ความเห็นของเรา: ใช้วิธีนี้เพื่อตั้งเกณฑ์ว่าต้องได้ผลแค่ไหน แล้วตามวัดผลจริง ไม่ใช่เพื่อพิสูจน์ว่าโครงการต้องคุ้ม\n\n## คำโฆษณาที่ควรตั้งคำถามต่อ\n\n- **\"Zero Trust in a box\" (Zero Trust ครบจบในกล่องเดียว)**: Zero Trust ครอบคลุมตัวตน อุปกรณ์ เครือข่าย แอป และข้อมูล ผลิตภัณฑ์เดียวครอบคลุมได้ไม่ครบ ให้ถามว่าส่วนไหนที่ไม่ได้ครอบคลุม\n- **\"ติดตั้งภายในไม่กี่วัน\"**: ติดตั้งตัวซอฟต์แวร์ได้เร็ว แต่การทำนโยบายและเชื่อมแอปเดิมใช้เวลาอีกมาก ให้ขอแผนงานจริงจากลูกค้าอ้างอิง\n- **\"เลิกใช้ VPN ได้ทันที\"**: ดูว่าแอปเก่าและโปรโตคอล (ภาษาที่ระบบใช้สื่อสารกัน) ที่ไม่ใช่เว็บรองรับหรือไม่ อ่านเพิ่มเรื่อง ZTNA (บริการให้เข้าถึงเป็นรายแอปแทน VPN) ใน [ZTNA กับ VPN](post:ztna-vs-vpn)\n- **\"ได้การรับรอง Zero Trust\"**: NIST SP 800-207 เป็นแนวทาง ไม่ใช่มาตรฐานที่รับรองผลิตภัณฑ์ ให้ถามว่าอ้างการรับรองอะไรโดยใคร\n- **\"AI ทำให้อัตโนมัติทั้งหมด\"**: ให้ถามว่าตัดสินใจจากข้อมูลอะไร ตรวจสอบย้อนหลังได้หรือไม่ และใครแก้เมื่อระบบตัดสินผิด\n\n## คำถามที่ควรใส่ใน RFP\n\nคำถามด้านล่างใช้เทียบผู้ขายหลายรายได้โดยไม่ผูกกับยี่ห้อใด ให้ขอคำตอบเป็นลายลักษณ์อักษร และขอให้ผู้ขายระบุว่าส่วนใดเป็นความสามารถปัจจุบัน ส่วนใดเป็นแผนในอนาคต\n\n- **ต้นทุนตลอดอายุสัญญา**: ราคาต่อผู้ใช้หรือต่อเครื่อง รวมค่าเชื่อมต่อ บริการ และฟีเจอร์ที่ขายแยก ภายใน 3 ปีจะแพงขึ้นเท่าไรเมื่อผู้ใช้เพิ่ม\n- **การเชื่อมต่อกับของเดิม**: รองรับระบบตัวตนและอุปกรณ์ที่องค์กรมีอยู่หรือไม่ มีมาตรฐานเปิด (มาตรฐานที่ไม่ผูกกับผู้ขายรายเดียว) อะไรบ้าง ส่วน SASE (บริการเครือข่ายรวมความปลอดภัยผ่านคลาวด์) และ SSE (ส่วนความปลอดภัยของ SASE ที่ไม่รวมเครือข่าย) เป็นบริการประเภทนี้ ดูเพิ่มใน [SASE และ SSE](post:sase-sse-explained)\n- **การย้ายออก**: ส่งออกนโยบายและ log ได้ในรูปแบบใด และมีค่าใช้จ่ายหรือไม่\n- **หลักฐานจากลูกค้าอ้างอิง**: องค์กรขนาดใกล้เคียงที่ใช้งานจริง ขอติดต่อได้\n- **ความรับผิดชอบ**: ใครดูแลกฎและการแจ้งเตือน ระดับบริการ (SLA) เป็นอย่างไร และข้อมูลของเราเก็บที่ไหน\n\n## เริ่มต้นอย่างไร\n\n- **เขียนต้นทุนครบทุกหมวด** รวมคนและเวลา แล้วหักของเดิมที่ยกเลิกได้\n- **เลือกระบบสำคัญที่สุดก่อน** แล้วคำนวณจุดคืนทุนแบบสมมุติตามตัวอย่างข้างต้นด้วยตัวเลขของตนเอง\n- **ใช้คำถามด้านบนใน RFP** และให้ผู้ขายแยกของที่มีวันนี้ออกจากแผนในอนาคต\n- **วางแผนเป็นระยะ** ตาม [Zero Trust เริ่มตรงไหน](post:zero-trust-roadmap-where-to-start) ไม่ซื้อทั้งชุดในครั้งเดียว\n- **ประเมินความพร้อมก่อนซื้อ** ด้วย [แบบประเมินตนเอง](/assessment.html)",
+      "body_en": "Judging whether Zero Trust (the idea of trusting nothing automatically and checking every time) is worth it starts with knowing where the money goes, and not buying on marketing claims alone. This article splits the cost into categories, shows an honest payback method, points out vendor claims that deserve follow-up questions, and lists questions you can put into an RFP (the document that invites vendors to propose and quote). For the overall concept, see [Zero Trust Architecture](post:zero-trust-architecture-guide).\n\n## Where Zero Trust cost comes from\n\nSoftware licences are only one part. According to NIST SP 800-207 (a guidance document from NIST, the US standards institute, published August 2020; information as of December 2026), Zero Trust is an architecture approach, not a product you buy once and finish, so several cost categories are often missing from a quote.\n\n- **Licences and equipment**: identity, device control, per-app access and network segmentation (splitting the network into smaller zones to limit spread), often bought separately from several vendors.\n- **Integration**: making existing systems work with the new identity and policy systems. In our opinion, this usually takes longer than estimated, especially for older apps.\n- **People and time**: a team to design policy, maintain rules and answer alerts every year, not only at installation.\n- **User change**: training, help desk and early disruption when checks become mandatory.\n- **Savings**: VPN (a channel into the corporate network from outside) or older equipment that can be retired should be subtracted, or the picture is skewed.\n\n## Work out payback honestly\n\nThe example below uses hypothetical numbers. It is not anyone's real data and not a market price. Suppose the first phase costs 3.0 million baht a year and retires 0.6 million baht a year of old tools. Net cost is 3.0 − 0.6 = 2.4 million baht. The organization estimates a serious incident has a 10 percent chance per year, with a loss of 40 million baht each time. Expected annual loss (chance times loss per event) is 10 percent × 40 million baht = 4.0 million baht. Net cost divided by expected loss is 2.4 ÷ 4.0 = 0.6, or 60 percent. So the programme must cut expected loss by at least 60 percent to break even on these hypothetical numbers.\n\nIf that looks hard to achieve, narrow the scope, for example by starting with the system whose loss per event is highest. A caution: the chance and the loss are our own estimates and can be far off, and some benefits, such as easier audit trails, are hard to put a price on. Our opinion: use this method to set how much the programme must deliver, then track real results, rather than to prove the programme must pay off.\n\n## Vendor claims worth questioning\n\n- **\"Zero Trust in a box\" (Zero Trust complete in one box)**: Zero Trust spans identity, devices, network, apps and data, and one product cannot cover all of it. Ask which parts are not covered.\n- **\"Deploys in days\"**: the software may install quickly, but policy work and connecting existing apps take much longer. Ask reference customers for their real timeline.\n- **\"Retire your VPN immediately\"**: check whether older apps and non-web protocols (the languages systems use to talk to each other) are supported. Read more about ZTNA (a service giving per-app access instead of a VPN) in [ZTNA vs VPN](post:ztna-vs-vpn).\n- **\"Zero Trust certified\"**: NIST SP 800-207 is guidance, not a standard that certifies products. Ask which certification is meant and who issued it.\n- **\"AI automates everything\"**: ask what data drives the decisions, whether they can be audited, and who fixes wrong decisions.\n\n## Questions to put in your RFP\n\nThe questions below compare several vendors without favouring any brand. Ask for written answers, and ask vendors to mark what is available today and what is on a roadmap.\n\n- **Cost over the contract term**: price per user or device, including integration, services and separately sold features. How much does it rise over 3 years as users grow?\n- **Fit with what you have**: does it support your existing identity and device systems, and which open standards (standards not tied to a single vendor)? SASE and SSE are services that combine networking and security through the cloud; see more in [SASE and SSE](post:sase-sse-explained).\n- **Exit**: in what format can policies and logs be exported, and at what cost?\n- **Reference customers**: organizations of similar size in real use, and can we contact them?\n- **Responsibility**: who maintains rules and handles alerts, what is the service level (SLA), and where is our data stored?\n\n## Where to start\n\n- **List every cost category**, including people and time, then subtract old tools you can retire.\n- **Pick the most critical system first** and run the hypothetical payback calculation above with your own numbers.\n- **Use the questions above in your RFP** and make vendors separate what exists today from future plans.\n- **Plan in phases** as in [Where to start with Zero Trust](post:zero-trust-roadmap-where-to-start), instead of buying the whole suite at once.\n- **Assess readiness before buying** with the [self-assessment](/assessment.html).",
+      "infographics": [
+        {
+          "type": "hub",
+          "afterBlock": 4,
+          "title_th": "หมวดต้นทุนของ Zero Trust",
+          "title_en": "Zero Trust cost categories",
+          "center_th": "ต้นทุนรวม",
+          "center_en": "Total cost",
+          "center_note_th": "มากกว่าค่าไลเซนส์",
+          "center_note_en": "more than licences",
+          "items": [
+            {
+              "label_th": "ไลเซนส์และอุปกรณ์",
+              "label_en": "Licences and equipment",
+              "detail_th": "มักซื้อแยกหลายราย",
+              "detail_en": "often several vendors"
+            },
+            {
+              "label_th": "การเชื่อมต่อระบบ",
+              "label_en": "Integration",
+              "detail_th": "แอปเก่าใช้เวลามากกว่าคาด",
+              "detail_en": "older apps take longer"
+            },
+            {
+              "label_th": "คนและเวลา",
+              "label_en": "People and time",
+              "detail_th": "ดูแลนโยบายและการแจ้งเตือนทุกปี",
+              "detail_en": "policy and alerts every year"
+            },
+            {
+              "label_th": "ผลกระทบฝั่งผู้ใช้",
+              "label_en": "User change",
+              "detail_th": "อบรมและศูนย์ช่วยเหลือ",
+              "detail_en": "training and help desk"
+            },
+            {
+              "label_th": "ของเดิมที่ยกเลิกได้",
+              "label_en": "Retired tools",
+              "detail_th": "หักออกจากต้นทุนรวม",
+              "detail_en": "subtract from the total"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "afterBlock": 6,
+          "title_th": "วิธีคิดจุดคืนทุน (ตัวเลขสมมุติ)",
+          "title_en": "Payback method (hypothetical numbers)",
+          "items": [
+            {
+              "label_th": "ต้นทุนสุทธิ",
+              "label_en": "Net cost",
+              "detail_th": "3.0 − 0.6 = 2.4 ล้านบาท",
+              "detail_en": "3.0 − 0.6 = 2.4 million baht"
+            },
+            {
+              "label_th": "ความเสียหายคาดการณ์",
+              "label_en": "Expected loss",
+              "detail_th": "10% × 40 ล้าน = 4.0 ล้านบาท",
+              "detail_en": "10% × 40 million = 4.0 million baht"
+            },
+            {
+              "label_th": "สัดส่วนที่ต้องลด",
+              "label_en": "Reduction needed",
+              "detail_th": "2.4 ÷ 4.0 = 60 เปอร์เซ็นต์",
+              "detail_en": "2.4 ÷ 4.0 = 60 percent"
+            },
+            {
+              "label_th": "ตั้งเกณฑ์แล้ววัดผลจริง",
+              "label_en": "Set a bar, then measure",
+              "detail_th": "ตัวเลขประเมินคลาดเคลื่อนได้",
+              "detail_en": "estimates can be far off"
+            }
+          ]
+        },
+        {
+          "type": "columns",
+          "afterBlock": 9,
+          "title_th": "คำโฆษณา กับสิ่งที่ควรถาม",
+          "title_en": "Claim vs the question to ask",
+          "label_a_th": "คำโฆษณา",
+          "label_a_en": "Claim",
+          "label_b_th": "คำถามที่ควรถามต่อ",
+          "label_b_en": "Follow-up",
+          "items": [
+            {
+              "side": "a",
+              "label_th": "ครบจบในกล่องเดียว",
+              "label_en": "All in one box",
+              "detail_th": "ผลิตภัณฑ์เดียวครอบคลุมทุกด้าน",
+              "detail_en": "one product covers every pillar"
+            },
+            {
+              "side": "a",
+              "label_th": "ติดตั้งในไม่กี่วัน",
+              "label_en": "Deploys in days",
+              "detail_th": "ไม่รวมงานนโยบายและเชื่อมแอป",
+              "detail_en": "excludes policy and app work"
+            },
+            {
+              "side": "b",
+              "label_th": "ส่วนไหนที่ไม่ครอบคลุม",
+              "label_en": "What is not covered",
+              "detail_th": "ขอเป็นลายลักษณ์อักษร",
+              "detail_en": "ask in writing"
+            },
+            {
+              "side": "b",
+              "label_th": "ระยะเวลาจริงของลูกค้าอ้างอิง",
+              "label_en": "Reference customer timeline",
+              "detail_th": "ขอติดต่อลูกค้าได้",
+              "detail_en": "ask to contact them"
+            }
+          ]
+        }
+      ],
+      "date": "2026-12-13",
+      "publish_at": "2026-12-13T18:00:00+07:00"
     }
   ]
 }
